@@ -3,6 +3,13 @@ import { ArrowRight, Compass, Layers, ShieldCheck, HelpCircle, Cpu, Building2 } 
 
 const EXPLORE_CARDS = [
   {
+    to: '/products',
+    eyebrow: 'Products',
+    title: 'From solar generation to 0 ms power backup',
+    items: ['Solar PV & EV Canopies', 'Online UPS & Inverters', 'Tubular, SMF & LFP Batteries', 'Servo Stabilizers & CVT'],
+    icon: Cpu,
+  },
+  {
     to: '/#how-it-works',
     eyebrow: 'How it works',
     title: 'From high bills to living power, in four steps',
@@ -93,28 +100,29 @@ export function ExploreDirectory() {
             );
           })}
 
-          {/* About + Audit CTA Card */}
-          <div className="ips-card p-6 sm:p-7 flex flex-col justify-between bg-ips-navy text-white border-ips-navy">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-ips-gold">
-                  About Us
+          {/* About CTA Full-Width Card */}
+          <div className="ips-card lg:col-span-3 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-ips-navy text-white border-ips-navy">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2.5">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-ips-gold">
+                  <Building2 size={16} />
                 </span>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-ips-gold">
-                  <Building2 size={17} />
+                <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-ips-gold">
+                  About IPS
                 </span>
               </div>
-              <h3 className="mt-3 text-xl font-extrabold text-white">
+              <h3 className="mt-3 text-xl sm:text-2xl font-extrabold text-white">
                 Built to put clean power to work
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                A 360° power engineering ecosystem uniting solar photovoltaics, lithium storage,
-                grid electronics, and telemetry for homes, factories, and institutions.
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                A 360° power engineering ecosystem uniting solar photovoltaics, Online UPS, lithium
+                &amp; tubular storage, voltage conditioning, and 24/7 support for homes, hospitals,
+                and industries.
               </p>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/solutions" className="ips-btn ips-btn-gold !min-h-[44px] text-sm">
-                Explore Solutions <ArrowRight size={15} />
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link to="/products" className="ips-btn ips-btn-gold !min-h-[44px] text-sm">
+                Explore Products <ArrowRight size={15} />
               </Link>
               <Link
                 to="/about"

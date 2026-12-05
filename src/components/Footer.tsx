@@ -119,6 +119,11 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
+                  <Link to="/products" className="hover:text-white transition-colors">
+                    All Products (Gen to Backup)
+                  </Link>
+                </li>
+                <li>
                   <Link to="/solutions#solar-pv" className="hover:text-white transition-colors">
                     Solar PV Systems
                   </Link>

@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingQuickBar } from './components/FloatingQuickBar';
 import { HomePage } from './pages/HomePage';
+import { ProductsPage } from './pages/ProductsPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 import { ArchitecturesPage } from './pages/ArchitecturesPage';
 import { SafetyPage } from './pages/SafetyPage';
@@ -41,6 +42,7 @@ export function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/products" element={<ProductsPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/architectures" element={<ArchitecturesPage />} />
             <Route path="/safety" element={<SafetyPage />} />

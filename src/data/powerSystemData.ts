@@ -16,6 +16,307 @@ export const IPS_CONTACT = {
   visitingCardImage: '/images/ips-visiting-card.jpg',
 };
 
+export interface ProductItem {
+  id: string;
+  name: string;
+  stage: 'generation' | 'backup' | 'storage' | 'conditioning';
+  stageLabel: string;
+  badge: string;
+  plainSummary: string;
+  howItHelps: string;
+  capacityLabel: string;
+  image: string;
+  preservePoster?: boolean;
+  bestFor: string[];
+  specs: string[];
+}
+
+export interface LifecycleService {
+  step: string;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export const IPS_PRODUCTS: ProductItem[] = [
+  {
+    id: 'solar-systems',
+    name: 'Solar Power Systems (On-Grid / Off-Grid / Hybrid)',
+    stage: 'generation',
+    stageLabel: '1 · Power Generation',
+    badge: 'Clean Renewable Power',
+    plainSummary: 'Generate your own clean electricity from rooftop sunlight and slash monthly bills.',
+    howItHelps:
+      'Captures solar energy all day to run home or factory loads directly, export surplus units to the grid via net metering, or charge backup batteries for night use.',
+    capacityLabel: '3 kWp – 2+ MWp',
+    image: '/images/solar-hybrid.jpg',
+    bestFor: ['Homes & Villas', 'Factories & Warehouses', 'Offices & Schools'],
+    specs: [
+      'Architectures: On-Grid, Off-Grid & Hybrid Solar',
+      'High-efficiency Tier-1 Mono-PERC & N-Type TOPCon modules',
+      '25-year linear power output warranty',
+      'Turnkey survey, mounting, DISCOM net-metering & commissioning',
+    ],
+  },
+  {
+    id: 'solar-ev-canopy',
+    name: 'Solar Carports & EV Charging Microgrids',
+    stage: 'generation',
+    stageLabel: '1 · Power Generation',
+    badge: 'Solar + EV Ready',
+    plainSummary: 'Turn parking spaces into shaded solar power generators that charge EVs cleanly.',
+    howItHelps:
+      'Dual-purpose bifacial solar canopies generate clean electricity overhead while powering AC/DC EV fast chargers and buffering storage below.',
+    capacityLabel: '10 kWp – 500 kWp',
+    image: '/images/ips-ev-microgrid.jpg',
+    bestFor: ['Corporate Campuses', 'Commercial Plazas', 'Modern Villas'],
+    specs: [
+      'Bifacial translucent solar roofing with structural steel canopy',
+      'Supports 7.4 kW AC to 120 kW DC fast EV chargers',
+      'Smart load-balancing prevents main transformer overload',
+      'Seamless daytime solar-to-EV energy routing',
+    ],
+  },
+  {
+    id: 'power-rentals',
+    name: 'Power Backup & Generation Rentals',
+    stage: 'generation',
+    stageLabel: '1 · Power Generation',
+    badge: 'On-Demand Power',
+    plainSummary: 'Rent high-capacity Online UPS and temporary power backup for short-term needs.',
+    howItHelps:
+      'Ideal when you need immediate power continuity during plant maintenance, medical camps, construction, or seasonal load spikes without upfront purchase.',
+    capacityLabel: '5 kVA – 200+ kVA',
+    image: '/images/engineering-team.jpg',
+    bestFor: ['Events & Medical Camps', 'Factory Shutdowns', 'Temporary Offices'],
+    specs: [
+      'Flexible daily, weekly & monthly rental plans',
+      'Rapid delivery, cabling & load testing by IPS engineers',
+      'Includes standby preventive support throughout rental term',
+      'Zero capital expenditure for urgent power requirements',
+    ],
+  },
+  {
+    id: 'online-ups',
+    name: 'Online UPS (Double-Conversion)',
+    stage: 'backup',
+    stageLabel: '2 · Power Backup',
+    badge: '0 ms Transfer Time',
+    plainSummary: 'Zero-interruption pure power backup so sensitive machines never even blink.',
+    howItHelps:
+      'Continuously converts incoming AC to DC and back to pure sine-wave AC—meaning zero milliseconds of switchover delay when power fails.',
+    capacityLabel: '1 kVA – 200+ kVA',
+    image: '/images/hero-ups-room.jpg',
+    bestFor: ['Hospitals & ICUs', 'Server Rooms & IT', 'CNC & Lab Equipment'],
+    specs: [
+      'Topology: True Online Double-Conversion',
+      'Transfer Time: 0 ms (Zero interruption)',
+      'Output Waveform: Pure Sine Wave',
+      'Supports external SMF & Tubular battery banks',
+    ],
+  },
+  {
+    id: 'inverters-home',
+    name: 'Home Inverters (Pure Sine Wave)',
+    stage: 'backup',
+    stageLabel: '2 · Power Backup',
+    badge: 'Quiet Home Backup',
+    plainSummary: 'Dependable, silent backup for lights, fans, TVs, Wi-Fi, and work-from-home.',
+    howItHelps:
+      'Delivers clean sine-wave power that keeps home appliances running smoothly without humming noise or voltage spikes.',
+    capacityLabel: '700 VA – 5 kVA',
+    image: '/images/ips-residential-hybrid.jpg',
+    bestFor: ['Apartments & Homes', 'Villas', 'Small Shops'],
+    specs: [
+      'Pure Sine Wave output safe for LED TVs, routers & laptops',
+      'Intelligent multi-stage fast battery recharging',
+      'Built-in overload, short-circuit & deep-discharge protection',
+      'Pairs with single or double Tall Tubular batteries',
+    ],
+  },
+  {
+    id: 'inverters-high-kva',
+    name: 'High-KVA Commercial Inverters',
+    stage: 'backup',
+    stageLabel: '2 · Power Backup',
+    badge: 'Heavy Commercial Load',
+    plainSummary: 'High-capacity backup built to run multi-desk offices, clinics, and showrooms.',
+    howItHelps:
+      'Handles heavier inductive loads like dental chairs, printers, shutters, and commercial lighting during long utility outages.',
+    capacityLabel: '5 kVA – 50 kVA',
+    image: '/images/project-gowthami-hospital.jpg',
+    preservePoster: true,
+    bestFor: ['Clinics & Diagnostics', 'Offices & Institutes', 'Showrooms'],
+    specs: [
+      'Rugged DSP-controlled power electronics for commercial duty',
+      'Supports multi-battery banks for extended backup hours',
+      'Clear LCD load, battery & mains diagnostic display',
+      'AMC-ready design with rapid service support',
+    ],
+  },
+  {
+    id: 'tubular-batteries',
+    name: 'Tubular Batteries (Amaron / Exide & Top Makes)',
+    stage: 'storage',
+    stageLabel: '3 · Energy Storage',
+    badge: 'Long-Life Deep Cycle',
+    plainSummary: 'Heavy-duty batteries built to survive frequent power cuts with long backup hours.',
+    howItHelps:
+      'Thick tubular plates handle deep discharges and recover quickly between outages, giving years of dependable home and solar backup.',
+    capacityLabel: '100 Ah – 220 Ah',
+    image: '/images/battery-banks.jpg',
+    bestFor: ['Homes & Shops', 'Long Outage Areas', 'Solar Off-Grid'],
+    specs: [
+      'Genuine OEM brands: Amaron, Exide & leading manufacturers',
+      'Heavy-duty deep-cycle tubular plate construction',
+      'Low water-loss design for minimal maintenance',
+      'Factory warranty backed with serial traceability',
+    ],
+  },
+  {
+    id: 'smf-batteries',
+    name: 'SMF / VRLA Batteries (Maintenance-Free)',
+    stage: 'storage',
+    stageLabel: '3 · Energy Storage',
+    badge: 'Zero Maintenance',
+    plainSummary: 'Sealed, spill-proof batteries with zero water topping for clean indoor UPS rooms.',
+    howItHelps:
+      'Designed for high-rate discharge inside enclosed hospital, server, and commercial Online UPS racks with zero fumes or acid topping.',
+    capacityLabel: '7 Ah – 200 Ah (12V)',
+    image: '/images/project-littlestar-hospital.jpg',
+    preservePoster: true,
+    bestFor: ['Online UPS Racks', 'Hospitals & Clinics', 'Data & Server Rooms'],
+    specs: [
+      'Sealed VRLA / AGM construction — zero water topping ever',
+      'Genuine Exide Safe+ & leading OEM series',
+      'High-rate discharge optimized for Online UPS backup',
+      'Safe, low-emission indoor rack installation',
+    ],
+  },
+  {
+    id: 'lfp-storage',
+    name: 'Lithium (LiFePO4) Battery Racks',
+    stage: 'storage',
+    stageLabel: '3 · Energy Storage',
+    badge: '6,000+ Deep Cycles',
+    plainSummary: 'Modern, compact, fast-charging lithium storage engineered for 10+ years of cycling.',
+    howItHelps:
+      'Charges 3× faster than lead-acid, takes a fraction of the floor space, and includes active BMS thermal safety for hybrid solar systems.',
+    capacityLabel: '5 kWh – 500+ kWh',
+    image: '/images/ips-bess-rack.jpg',
+    bestFor: ['Hybrid Solar Sites', 'Cold Chains', 'Modern Villas & Offices'],
+    specs: [
+      'Thermal-safe LiFePO4 chemistry (zero thermal runaway)',
+      '6,000+ cycles at 80% depth of discharge',
+      'Cell-level Battery Management System (BMS) protection',
+      'Modular rack expansion as site loads grow',
+    ],
+  },
+  {
+    id: 'servo-stabilizers',
+    name: 'Servo Voltage Stabilizers',
+    stage: 'conditioning',
+    stageLabel: '4 · Power Conditioning',
+    badge: '±1% Voltage Accuracy',
+    plainSummary: 'Automatically corrects high or low grid voltage before it damages costly machines.',
+    howItHelps:
+      'Constantly monitors unstable utility supply and regulates voltage smoothly using copper windings—preventing motor burnouts and downtime.',
+    capacityLabel: '3 kVA – 500+ kVA',
+    image: '/images/power-conditioning.jpg',
+    bestFor: ['Manufacturing Plants', 'Medical Imaging (MRI/CT)', 'HVAC & Chillers'],
+    specs: [
+      'High-precision microprocessor servo motor control',
+      'Single-phase & Three-phase (Air-cooled & Oil-cooled)',
+      'High/Low voltage cut-off & overload protection built in',
+      'Heavy-duty copper winding for continuous industrial duty',
+    ],
+  },
+  {
+    id: 'isolation-transformer',
+    name: 'Ultra-Isolation Transformers',
+    stage: 'conditioning',
+    stageLabel: '4 · Power Conditioning',
+    badge: 'Safety & Noise Shield',
+    plainSummary: 'Blocks electrical spikes, surges, and earth-leakage noise for precision equipment.',
+    howItHelps:
+      'Creates complete galvanic electrical separation between noisy utility lines and delicate hospital or CNC electronics.',
+    capacityLabel: '1 kVA – 250 kVA',
+    image: '/images/power-conditioning.jpg',
+    bestFor: ['Hospitals & Labs', 'CNC & Robotics', 'Audio / Precision Systems'],
+    specs: [
+      'Complete galvanic line-to-load electrical isolation',
+      'High common-mode noise & spike attenuation',
+      'Copper-wound core with electrostatic shielding',
+      'Eliminates earth-loop & neutral-to-earth voltage hazards',
+    ],
+  },
+  {
+    id: 'cvt',
+    name: 'CVT (Constant Voltage Transformer)',
+    stage: 'conditioning',
+    stageLabel: '4 · Power Conditioning',
+    badge: 'Instant Regulation',
+    plainSummary: 'Solid-state voltage protection with zero moving parts for instant spike filtering.',
+    howItHelps:
+      'Delivers cycle-by-cycle constant output voltage without mechanical relays or wear—ideal for billing counters, lab analyzers, and PLCs.',
+    capacityLabel: '500 VA – 10 kVA',
+    image: '/images/ips-complete-solutions.jpg',
+    preservePoster: true,
+    bestFor: ['Diagnostic Analyzers', 'Billing & POS Counters', 'Industrial PLCs'],
+    specs: [
+      'Ferro-resonant regulation with zero moving parts',
+      'Instantaneous correction against voltage sags & spikes',
+      'Built-in harmonic filtering & short-circuit current limiting',
+      'Maintenance-free continuous operation',
+    ],
+  },
+];
+
+export const IPS_SERVICES: LifecycleService[] = [
+  {
+    step: '01',
+    title: 'Sales',
+    subtitle: 'Genuine Products • Best Brands',
+    description:
+      'Authorized supply of genuine Online UPS, Inverters, Tubular, SMF & LFP Batteries, Servo Stabilizers, Isolation Transformers, CVT, and Solar Systems.',
+  },
+  {
+    step: '02',
+    title: 'Installation',
+    subtitle: 'Professional & Hassle-Free Setup',
+    description:
+      'Site load audit, proper cable and breaker sizing, earthing checks, neat cabinet/rack installation, and full load commissioning.',
+  },
+  {
+    step: '03',
+    title: 'Repair & Service',
+    subtitle: 'Expert Technicians • Quick & Reliable',
+    description:
+      'Fast on-site troubleshooting, fault diagnostics, battery health testing, and genuine spare replacement to minimize downtime.',
+  },
+  {
+    step: '04',
+    title: 'AMC',
+    subtitle: 'Annual Maintenance Contract',
+    description:
+      'Priority breakdown response, scheduled inspections, and predictable lifecycle protection for hospitals, offices, and industries.',
+  },
+  {
+    step: '05',
+    title: 'Preventive Maintenance',
+    subtitle: 'Every 6 Months • Peace of Mind',
+    description:
+      'Bi-annual terminal cleaning, voltage calibration, thermal checks, and battery impedance verification before faults occur.',
+  },
+  {
+    step: '06',
+    title: 'Power Rentals',
+    subtitle: 'Flexible • Cost-Effective',
+    description:
+      'On-demand rental Online UPS and backup capacity for events, shutdowns, projects, and urgent load expansion.',
+  },
+];
+
 export interface GatewayItem {
   id: string;
   title: string;

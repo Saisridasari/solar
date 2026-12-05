@@ -8,12 +8,13 @@ import { IPS_CONTACT } from '../data/powerSystemData';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/products', label: 'Products' },
   { to: '/solutions', label: 'Solutions' },
   { to: '/architectures', label: 'Architectures' },
   { to: '/#gallery', label: 'Gallery' },
   { to: '/safety', label: 'Safety' },
   { to: '/faq', label: 'FAQs' },
-  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -59,7 +60,7 @@ export function Navbar() {
                 key={item.to}
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-medium transition-colors xl:px-3 xl:text-[15px] ${
+                className={`whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors xl:px-2.5 xl:text-[14px] ${
                   active
                     ? 'bg-ips-sky text-ips-blue font-semibold'
                     : 'text-ips-ink hover:bg-ips-sky hover:text-ips-blue'
@@ -74,7 +75,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={IPS_CONTACT.phoneTel}
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-ips-line bg-white px-3 py-2 text-xs font-extrabold text-ips-navy hover:bg-ips-sky transition-colors"
+            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full border border-ips-line bg-white px-3 py-2 text-xs font-extrabold text-ips-navy hover:bg-ips-sky transition-colors"
           >
             <Phone size={13} className="text-ips-blue" />
             {IPS_CONTACT.phoneDisplay}

@@ -460,8 +460,8 @@ function Scene1And2({
             </p>
 
             <div className="flex flex-wrap justify-center lg:justify-start gap-3">
-              <Link to="/solutions" className="ips-btn ips-btn-blue !min-h-[46px] text-sm sm:text-base">
-                Explore Solutions <ArrowRight size={17} />
+              <Link to="/products" className="ips-btn ips-btn-blue !min-h-[46px] text-sm sm:text-base">
+                Explore Products <ArrowRight size={17} />
               </Link>
               <a
                 href={IPS_CONTACT.whatsappUrl}
