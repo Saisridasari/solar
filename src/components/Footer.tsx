@@ -115,42 +115,42 @@ export function Footer() {
 
             <div>
               <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-ips-gold">
-                Solutions
+                Products
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
-                  <Link to="/products" className="hover:text-white transition-colors">
-                    All Products (Gen to Backup)
+                  <Link to="/products#online-ups" className="hover:text-white transition-colors">
+                    Online UPS
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#solar-pv" className="hover:text-white transition-colors">
-                    Solar PV Systems
+                  <Link to="/products#servo-stabilizer" className="hover:text-white transition-colors">
+                    Servo Stabilizer
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#bess" className="hover:text-white transition-colors">
-                    Tubular, SMF &amp; LFP Banks
+                  <Link to="/products#solar-systems" className="hover:text-white transition-colors">
+                    Solar Systems
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#net-metering" className="hover:text-white transition-colors">
-                    Online UPS &amp; Inverters
+                  <Link to="/products#isolation-transformer" className="hover:text-white transition-colors">
+                    Isolation Transformer
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#microgrid-control" className="hover:text-white transition-colors">
-                    Servo Stabilizers &amp; CVT
+                  <Link to="/products#cvt" className="hover:text-white transition-colors">
+                    CVT
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#telemetry" className="hover:text-white transition-colors">
-                    AMC &amp; Power Rentals
+                  <Link to="/products#inverter-batteries" className="hover:text-white transition-colors">
+                    Inverter &amp; Batteries
                   </Link>
                 </li>
                 <li>
-                  <Link to="/architectures" className="hover:text-white transition-colors">
-                    Architectures
+                  <Link to="/solutions" className="hover:text-white transition-colors">
+                    Solutions &amp; AMC
                   </Link>
                 </li>
               </ul>

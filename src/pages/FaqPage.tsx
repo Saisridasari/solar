@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { FAQS, FaqItem } from '../data/powerSystemData';
+import { FAQS, FaqItem, IPS_CONTACT } from '../data/powerSystemData';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 const CATEGORIES: Array<'All' | FaqItem['category']> = [
   'All',
-  'Architecture',
-  'Financial & ROI',
-  'Installation & Safety',
-  'Operations',
+  'Online UPS & Inverters',
+  'Batteries & Solar',
+  'Servo, Isolation & CVT',
+  'Service & AMC',
 ];
 
 export function FaqPage() {
@@ -22,12 +23,12 @@ export function FaqPage() {
       <div className="frame max-w-4xl">
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">FAQs</p>
         <h1 className="display mt-3 text-[clamp(2.2rem,1.4rem+2.8vw,3.5rem)] text-ips-navy">
-          Engineering &amp; ROI questions,{' '}
+          Product &amp; service questions,{' '}
           <span className="text-ips-blue">answered clearly.</span>
         </h1>
         <p className="mt-4 text-base sm:text-lg text-ips-muted">
-          Everything you need to know about Unified Power Core design, DISCOM approvals, battery
-          safety, and long-term maintenance.
+          Quick answers about IPS Online UPS, Servo Stabilizers, Solar Systems, Isolation
+          Transformers, CVT, Inverter &amp; Batteries, and 24/7 AMC support.
         </p>
 
         {/* Category Pills */}
@@ -88,14 +89,25 @@ export function FaqPage() {
 
         <div className="mt-12 rounded-[28px] border border-ips-line bg-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-xl font-extrabold text-ips-navy">Still have site-specific questions?</h3>
+            <h3 className="text-xl font-extrabold text-ips-navy">Need help selecting the right model?</h3>
             <p className="mt-1 text-sm text-ips-muted">
-              Speak directly with our solar &amp; microgrid design engineers.
+              Ask {IPS_CONTACT.contactPerson} directly on WhatsApp or via our contact desk.
             </p>
           </div>
-          <Link to="/contact" className="ips-btn ips-btn-blue shrink-0 text-sm">
-            Contact IPS Engineers <ArrowRight size={15} />
-          </Link>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={IPS_CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ips-btn bg-[#25D366] text-white hover:bg-[#1ebe5d] text-sm"
+            >
+              <WhatsAppIcon size={17} />
+              WhatsApp IPS
+            </a>
+            <Link to="/contact" className="ips-btn ips-btn-blue text-sm">
+              Contact IPS <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

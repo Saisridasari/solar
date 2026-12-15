@@ -1,42 +1,44 @@
-import { ShieldCheck, Flame, Zap, FileCheck2, Droplets, Lock, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Zap, BatteryCharging, SunMedium, Cpu, Lock, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { IPS_CONTACT } from '../data/powerSystemData';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 const SAFETY_PILLARS = [
   {
     icon: Zap,
-    title: 'Surge, Earthing & Lightning Defense',
-    desc: 'Every DC string and AC distribution board is guarded with Type-2 Surge Protection Devices (SPDs), dedicated chemical/copper earthing pits (< 1 Ω resistance), and ESE/Franklin Lightning Arrestors.',
-    tag: 'IEC 62305 / IS 3043',
+    title: 'Online UPS 0 ms Isolation & Bypass',
+    desc: 'Our Elnova, Microtek, Fuji, Emerson, and APC Online UPS systems feature automatic static bypass, overload protection, and pure sine-wave isolation so critical medical and IT equipment stay protected from grid trips.',
+    tag: 'Online UPS Safety',
   },
   {
-    icon: Flame,
-    title: 'Thermal-Safe LiFePO4 Battery Chemistry',
-    desc: 'We deploy exclusively Lithium Iron Phosphate (LFP) racks with active cell-level BMS monitoring, over-current breakers, and automatic thermal cut-offs—eliminating thermal runaway risks.',
-    tag: 'UL 9540A / IEC 62619',
-  },
-  {
-    icon: Droplets,
-    title: 'Zero-Leak Structural & Roof Integrity',
-    desc: 'Standing-seam metal roofs receive clamp-lock aluminum rails with zero drilling. RCC rooftops use elevated structures sealed with multi-coat elastomeric waterproofing and 180 km/h wind-load certification.',
-    tag: 'IS 875 Wind-Load Tested',
-  },
-  {
-    icon: Lock,
-    title: 'Anti-Islanding & Rapid Shutdown',
-    desc: 'IEEE 1547 compliant anti-islanding immediately isolates grid back-feed during utility line maintenance, protecting linemen and downstream equipment.',
-    tag: 'IEEE 1547 / IEC 62109',
-  },
-  {
-    icon: FileCheck2,
-    title: 'CEIG, DISCOM & MNRE Compliance Desk',
-    desc: 'Our regulatory engineering team manages single-line diagrams (SLDs), Chief Electrical Inspector (CEIG) inspections, bi-directional net-metering commissioning, and subsidy paperwork.',
-    tag: 'End-to-End Turnkey Sign-Off',
+    icon: BatteryCharging,
+    title: 'SMF & Tubular Battery Bank Safety',
+    desc: 'Sealed maintenance-free Exide & Quanta SMF batteries prevent acid spills in enclosed rooms, while Exide, Amaron, Microtek, and Luminous tubular banks are installed on ventilated steel racks with DC fusing.',
+    tag: 'Exide · Amaron · Quanta',
   },
   {
     icon: ShieldCheck,
-    title: 'Encrypted Telemetry & Role-Based Access',
-    desc: 'SCADA gateways use TLS-encrypted telemetry channels isolated from your corporate LAN so operational power data stays private and tamper-evident.',
-    tag: 'TLS 1.3 Telemetry',
+    title: 'Servo Stabilizer Over/Under-Voltage Cut-Off',
+    desc: 'Every IPS Servo Voltage Stabilizer includes high/low voltage cut-off relays, phase-reversal guards, and copper-winding thermal sensors—protecting motors, CNC spindles, and chillers from grid burns.',
+    tag: '±1% Voltage Guard',
+  },
+  {
+    icon: Lock,
+    title: 'Isolation Transformer Galvanic Shield',
+    desc: 'IPS Ultra-Isolation Transformers create complete electrical separation between noisy mains and sensitive loads, eliminating neutral-to-earth leakage and operator shock risk in labs and OTs.',
+    tag: 'Galvanic Isolation',
+  },
+  {
+    icon: Cpu,
+    title: 'CVT Spike & Short-Circuit Clamping',
+    desc: 'Ferro-resonant CVTs absorb high-voltage spikes and survive short-circuits instantaneously with zero moving relays—keeping diagnostic analyzers and PLCs safe 24/7.',
+    tag: 'Solid-State CVT Guard',
+  },
+  {
+    icon: SunMedium,
+    title: 'Solar Systems Surge, Earthing & Roof Integrity',
+    desc: 'IPS Solar Systems use Type-2 AC/DC Surge Protection Devices (SPDs), dedicated chemical earthing pits, IEEE anti-islanding, and leak-proof waterproof mounting across residential and industrial roofs.',
+    tag: 'IEC / MNRE Compliant',
   },
 ];
 
@@ -46,16 +48,16 @@ export function SafetyPage() {
       <div className="frame">
         <div className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">
-            Safety &amp; Engineering Compliance
+            Product &amp; Electrical Safety
           </p>
           <h1 className="display mt-3 text-[clamp(2.2rem,1.4rem+2.8vw,3.6rem)] text-ips-navy">
-            How we protect your roof,{' '}
-            <span className="text-ips-blue">switchgear &amp; grid.</span>
+            Built-in protection across{' '}
+            <span className="text-ips-blue">every IPS product.</span>
           </h1>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-ips-muted">
-            High-voltage DC arrays and industrial battery racks demand zero-compromise engineering.
-            Here are the electrical, structural, and regulatory safeguards built into every IPS
-            installation.
+            From Online UPS and Inverter &amp; Battery banks to Servo Stabilizers, Isolation
+            Transformers, CVT, and Solar Systems—here is how IPS protects your people, machines,
+            and buildings.
           </p>
         </div>
 
@@ -81,22 +83,33 @@ export function SafetyPage() {
           })}
         </div>
 
-        <div className="ips-card mt-12 p-7 sm:p-10 bg-ips-navy text-white border-ips-navy flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="ips-card mt-12 p-7 sm:p-10 bg-ips-navy text-white border-ips-navy flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-ips-gold">
-              Inspection Ready
+              6-Month Preventive Care
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
-              Need a structural &amp; electrical safety audit for an existing solar site?
+              Need an electrical earthing, UPS, or stabilizer safety check?
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-300">
-              We perform thermal imaging, earthing impedance verification, and inverter health
-              diagnostics across commercial and residential plants.
+              Our field engineers inspect battery impedance, neutral-to-earth voltage, cable torque,
+              and solar SPD health across existing installations.
             </p>
           </div>
-          <Link to="/contact" className="ips-btn ips-btn-gold shrink-0 text-sm">
-            Contact Engineering Desk <ArrowRight size={16} />
-          </Link>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={IPS_CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ips-btn bg-[#25D366] text-white hover:bg-[#1ebe5d] text-sm"
+            >
+              <WhatsAppIcon size={17} />
+              WhatsApp IPS
+            </a>
+            <Link to="/contact" className="ips-btn ips-btn-gold text-sm">
+              Contact Engineering Desk <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

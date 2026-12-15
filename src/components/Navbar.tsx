@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { to: '/about', label: 'About' },
   { to: '/products', label: 'Products' },
   { to: '/solutions', label: 'Solutions' },
-  { to: '/architectures', label: 'Architectures' },
   { to: '/#gallery', label: 'Gallery' },
   { to: '/safety', label: 'Safety' },
   { to: '/faq', label: 'FAQs' },

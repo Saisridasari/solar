@@ -6,7 +6,6 @@ import { FloatingQuickBar } from './components/FloatingQuickBar';
 import { HomePage } from './pages/HomePage';
 import { ProductsPage } from './pages/ProductsPage';
 import { SolutionsPage } from './pages/SolutionsPage';
-import { ArchitecturesPage } from './pages/ArchitecturesPage';
 import { SafetyPage } from './pages/SafetyPage';
 import { FaqPage } from './pages/FaqPage';
 import { AboutPage } from './pages/AboutPage';
@@ -42,12 +41,11 @@ export function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
-            <Route path="/architectures" element={<ArchitecturesPage />} />
             <Route path="/safety" element={<SafetyPage />} />
             <Route path="/faq" element={<FaqPage />} />
-            <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/legal" element={<LegalPage />} />
             <Route path="*" element={<HomePage />} />

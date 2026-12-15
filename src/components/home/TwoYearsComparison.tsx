@@ -172,8 +172,8 @@ export function TwoYearsComparison() {
               See it with IPS <ArrowRight size={16} />
             </button>
           ) : (
-            <Link to="/architectures" className="ips-btn ips-btn-blue shrink-0 text-sm">
-              Explore IPS Architectures <ArrowRight size={16} />
+            <Link to="/products" className="ips-btn ips-btn-blue shrink-0 text-sm">
+              Explore IPS Products <ArrowRight size={16} />
             </Link>
           )}
         </div>

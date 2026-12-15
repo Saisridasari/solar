@@ -14,7 +14,12 @@ import {
   Zap,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ARCHITECTURES, FIVE_GATEWAYS, HERO_METRICS, IPS_CONTACT } from '../../data/powerSystemData';
+import {
+  HERO_CORE_PILLARS,
+  IPS_SOLUTIONS,
+  HERO_METRICS,
+  IPS_CONTACT,
+} from '../../data/powerSystemData';
 import { WhatsAppIcon } from '../WhatsAppIcon';
 
 const HERO_VIDEO_CLIPS = [
@@ -706,10 +711,10 @@ function Scene4Architectures({ progress }: { progress: MotionValue<number> }) {
           </div>
         ))}
 
-        {ARCHITECTURES.map((arch, idx) => (
-          <ArchitectureNode
-            key={arch.id}
-            arch={arch}
+        {HERO_CORE_PILLARS.map((pillar, idx) => (
+          <PillarNode
+            key={pillar.id}
+            pillar={pillar}
             posClass={ARCH_POSITIONS[idx]}
             Icon={ARCH_ICONS[idx]}
             index={idx}
@@ -721,14 +726,14 @@ function Scene4Architectures({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-function ArchitectureNode({
-  arch,
+function PillarNode({
+  pillar,
   posClass,
   Icon,
   index,
   progress,
 }: {
-  arch: (typeof ARCHITECTURES)[number];
+  pillar: (typeof HERO_CORE_PILLARS)[number];
   posClass: string;
   Icon: typeof SunMedium;
   index: number;
@@ -755,16 +760,16 @@ function ArchitectureNode({
       <div
         className="text-sm sm:text-lg lg:text-2xl font-extrabold mb-1 leading-tight"
         style={{
-          background: arch.gradientText,
+          background: pillar.gradientText,
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
           backgroundClip: 'text',
         }}
       >
-        {arch.title}
+        {pillar.title}
       </div>
       <div className="text-[9px] sm:text-xs lg:text-sm text-slate-500 font-medium leading-snug">
-        {arch.desc}
+        {pillar.desc}
       </div>
     </motion.div>
   );
@@ -786,14 +791,14 @@ function Scene5Gateways({ progress }: { progress: MotionValue<number> }) {
         style={{ opacity, y: headingY }}
         className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#005CB9] mb-6 sm:mb-10 lg:mb-14 text-center px-4"
       >
-        Five Powerful Gateways
+        Five Complete Solutions
       </motion.h2>
 
       <div className="flex flex-nowrap sm:flex-wrap justify-center gap-1.5 sm:gap-5 lg:gap-7 px-2 max-w-5xl w-full">
-        {FIVE_GATEWAYS.map((gw, idx) => (
+        {IPS_SOLUTIONS.map((sol, idx) => (
           <GatewayPillar
-            key={gw.id}
-            gw={gw}
+            key={sol.id}
+            gw={sol}
             Icon={GATEWAY_ICONS[idx]}
             index={idx}
             progress={progress}
@@ -810,7 +815,7 @@ function GatewayPillar({
   index,
   progress,
 }: {
-  gw: (typeof FIVE_GATEWAYS)[number];
+  gw: (typeof IPS_SOLUTIONS)[number];
   Icon: typeof SunMedium;
   index: number;
   progress: MotionValue<number>;

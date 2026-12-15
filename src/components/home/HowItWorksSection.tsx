@@ -5,22 +5,21 @@ import {
   SunMedium,
   BatteryCharging,
   Cpu,
-  PlugZap,
-  Gauge,
+  Zap,
   ShieldCheck,
   Activity,
   ArrowUpRight,
 } from 'lucide-react';
-import { ARCHITECTURES, FIVE_GATEWAYS, JOURNEY_STEPS } from '../../data/powerSystemData';
+import { HERO_CORE_PILLARS, IPS_SOLUTIONS, JOURNEY_STEPS } from '../../data/powerSystemData';
 
 export function HowItWorksSection() {
-  const [selectedArch, setSelectedArch] = useState(ARCHITECTURES[1].id);
-  const [systemKw, setSystemKw] = useState(50);
+  const [selectedPillar, setSelectedPillar] = useState(HERO_CORE_PILLARS[0].id);
+  const [systemKva, setSystemKva] = useState(25);
 
-  const solarAlloc = (systemKw * 0.55).toFixed(1);
-  const bessAlloc = (systemKw * 0.25).toFixed(1);
-  const criticalAlloc = (systemKw * 0.12).toFixed(1);
-  const exportAlloc = (systemKw * 0.08).toFixed(1);
+  const upsAlloc = (systemKva * 0.45).toFixed(1);
+  const solarAlloc = (systemKva * 0.25).toFixed(1);
+  const servoAlloc = (systemKva * 0.18).toFixed(1);
+  const inverterAlloc = (systemKva * 0.12).toFixed(1);
 
   return (
     <>
@@ -31,12 +30,12 @@ export function HowItWorksSection() {
             How it works
           </p>
           <h2 className="display mt-3 text-[clamp(2rem,1.2rem+2.5vw,3.35rem)] text-ips-navy">
-            From high bills to living power,{' '}
+            From power worries to reliable uptime,{' '}
             <span className="text-ips-blue">in four steps</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-ips-muted">
-            IPS turns fragmented rooftops, utility meters, and backup batteries into a single
-            engineered Power Core you can monitor, expand, and profit from. Here&apos;s the journey.
+            IPS brings together Online UPS, Servo Stabilizers, Solar Systems, Isolation
+            Transformers, CVT, and Inverter &amp; Batteries under one dependable service roof.
           </p>
         </div>
       </section>
@@ -75,24 +74,24 @@ export function HowItWorksSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ips-line pb-4">
                   <div>
                     <h4 className="text-lg font-extrabold text-ips-navy">
-                      Site Engineering Audit
+                      Site Load &amp; Voltage Check
                     </h4>
                     <p className="text-xs text-ips-muted">
-                      Verify roof, load &amp; utility readiness for Power Core sizing
+                      Verify exact kVA, backup hours &amp; voltage stability on site
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-600">
-                    <CheckCircle2 size={14} /> Audit complete
+                    <CheckCircle2 size={14} /> Audit ready
                   </span>
                 </div>
 
                 <ul className="mt-5 space-y-3">
                   {[
-                    { n: 1, title: 'Roof & Shadow LiDAR Scan', sub: '3D irradiance map & tilt angle design' },
-                    { n: 2, title: 'Sanctioned Load & Tariff Audit', sub: '12-month kWh, kVAh & MD penalty review' },
-                    { n: 3, title: 'Structural & Earthing Check', sub: 'Wind-load safety & soil resistivity test' },
-                    { n: 4, title: 'Net-Metering Feasibility', sub: 'DISCOM transformer capacity verification' },
-                    { n: 5, title: '25-Year Financial ROI Model', sub: 'Payback, IRR & Accelerated Depreciation' },
+                    { n: 1, title: 'Connected Load Audit', sub: 'Measure running kVA & surge starting loads' },
+                    { n: 2, title: 'Voltage & Neutral Check', sub: 'Detect sags, spikes & neutral-to-earth voltage' },
+                    { n: 3, title: 'Backup Runtime Sizing', sub: 'Match Exide / Amaron / Microtek / Luminous / Quanta Ah' },
+                    { n: 4, title: 'Solar & Earthing Survey', sub: 'Check rooftop area & chemical earthing resistance' },
+                    { n: 5, title: 'Brand & Model Recommendation', sub: 'Clear OEM quote with installation & AMC options' },
                   ].map((row) => (
                     <li
                       key={row.n}
@@ -145,23 +144,23 @@ export function HowItWorksSection() {
               <div className="ips-card p-6 sm:p-8">
                 <div className="border-b border-ips-line pb-4">
                   <h4 className="text-lg font-extrabold text-ips-navy">
-                    Choose an architecture
+                    Choose your IPS Solution
                   </h4>
                   <p className="text-xs text-ips-muted">
-                    Click to preview each system configuration &amp; capacity tier
+                    Click to preview our core hardware categories &amp; OEM brands
                   </p>
                 </div>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {ARCHITECTURES.map((arch, idx) => {
-                    const active = selectedArch === arch.id;
-                    const Icons = [SunMedium, BatteryCharging, Cpu, PlugZap];
+                  {HERO_CORE_PILLARS.map((pillar, idx) => {
+                    const active = selectedPillar === pillar.id;
+                    const Icons = [Zap, SunMedium, Cpu, BatteryCharging];
                     const Icon = Icons[idx];
                     return (
                       <button
                         type="button"
-                        key={arch.id}
-                        onClick={() => setSelectedArch(arch.id)}
+                        key={pillar.id}
+                        onClick={() => setSelectedPillar(pillar.id)}
                         className={`text-left rounded-2xl border p-4 transition-all ${
                           active
                             ? 'border-ips-blue bg-ips-sky/70 shadow-sm ring-2 ring-ips-blue/20'
@@ -173,13 +172,13 @@ export function HowItWorksSection() {
                             <Icon size={16} />
                           </span>
                           <span className="rounded-full bg-ips-cream px-2.5 py-0.5 text-[10px] font-extrabold text-ips-gold-deep">
-                            {arch.capacityRange}
+                            {pillar.badge}
                           </span>
                         </div>
-                        <p className="mt-3 text-sm font-extrabold text-ips-navy">{arch.title}</p>
-                        <p className="text-xs font-semibold text-ips-blue">{arch.subtitle}</p>
+                        <p className="mt-3 text-sm font-extrabold text-ips-navy">{pillar.title}</p>
+                        <p className="text-xs font-semibold text-ips-blue">{pillar.subtitle}</p>
                         <p className="mt-1.5 text-xs leading-relaxed text-ips-muted">
-                          {arch.badge}
+                          {pillar.desc}
                         </p>
                       </button>
                     );
@@ -220,14 +219,14 @@ export function HowItWorksSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ips-line pb-4">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-ips-muted">
-                      Unified Power Core Capacity
+                      Facility Load Allocation
                     </p>
                     <p className="mt-0.5 text-3xl font-extrabold text-ips-navy">
-                      {systemKw.toFixed(1)} <span className="text-lg text-ips-blue">kWp</span>
+                      {systemKva.toFixed(0)} <span className="text-lg text-ips-blue">kVA</span>
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    {['N-Type TOPCon', 'LFP 48V/400V', 'IP65'].map((tag) => (
+                    {['Online UPS', 'Servo', 'Isolation'].map((tag) => (
                       <span
                         key={tag}
                         className="rounded-full bg-ips-cream border border-ips-gold/40 px-2.5 py-1 text-[11px] font-extrabold text-ips-gold-deep"
@@ -238,31 +237,31 @@ export function HowItWorksSection() {
                   </div>
                 </div>
 
-                {/* Interactive Slider */}
+                {/* Interactive kVA Slider */}
                 <div className="mt-5">
                   <div className="flex justify-between text-xs font-bold text-ips-muted mb-1">
                     <span>Scale plant capacity</span>
-                    <span className="text-ips-navy">5 kWp – 250 kWp</span>
+                    <span className="text-ips-navy">5 kVA – 200 kVA</span>
                   </div>
                   <input
                     type="range"
                     min={5}
-                    max={250}
+                    max={200}
                     step={5}
-                    value={systemKw}
-                    onChange={(e) => setSystemKw(Number(e.target.value))}
-                    aria-label="Scale plant capacity in kWp"
+                    value={systemKva}
+                    onChange={(e) => setSystemKva(Number(e.target.value))}
+                    aria-label="Scale plant capacity in kVA"
                     className="ips-range"
-                    style={{ ['--fill' as string]: `${((systemKw - 5) / 245) * 100}%` }}
+                    style={{ ['--fill' as string]: `${((systemKva - 5) / 195) * 100}%` }}
                   />
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {[
-                    { label: 'Daytime Loads', val: `${solarAlloc} kW`, color: 'bg-ips-sky text-ips-blue' },
-                    { label: 'BESS Charge', val: `${bessAlloc} kW`, color: 'bg-ips-cream text-ips-gold-deep' },
-                    { label: 'Critical UPS', val: `${criticalAlloc} kW`, color: 'bg-emerald-50 text-emerald-700' },
-                    { label: 'Grid Export', val: `${exportAlloc} kW`, color: 'bg-slate-100 text-ips-navy' },
+                    { label: 'Online UPS', val: `${upsAlloc} kVA`, color: 'bg-ips-sky text-ips-blue' },
+                    { label: 'Solar PV', val: `${solarAlloc} kWp`, color: 'bg-ips-cream text-ips-gold-deep' },
+                    { label: 'Servo + Iso', val: `${servoAlloc} kVA`, color: 'bg-emerald-50 text-emerald-700' },
+                    { label: 'Inverter Bank', val: `${inverterAlloc} kVA`, color: 'bg-slate-100 text-ips-navy' },
                   ].map((item) => (
                     <div
                       key={item.label}
@@ -276,7 +275,7 @@ export function HowItWorksSection() {
                   ))}
                 </div>
                 <p className="mt-4 text-center text-xs font-semibold text-ips-muted">
-                  Solar · LFP Storage · DG Sync · Utility Net Metering
+                  Online UPS · Servo Stabilizer · Isolation Transformer · CVT · Solar &amp; Batteries
                 </p>
               </div>
             </div>
@@ -312,36 +311,36 @@ export function HowItWorksSection() {
               <div className="ips-card p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ips-line pb-4">
                   <div>
-                    <h4 className="text-lg font-extrabold text-ips-navy">Your live gateways</h4>
+                    <h4 className="text-lg font-extrabold text-ips-navy">Complete IPS Coverage</h4>
                     <p className="text-xs text-ips-muted">
-                      Active Power Core telemetry &amp; dispatch orchestration
+                      Active backup, voltage safety &amp; 24/7 service protection
                     </p>
                   </div>
                   <span className="rounded-full bg-ips-sky px-3.5 py-1 text-xs font-extrabold text-ips-blue">
-                    Generation today: {(systemKw * 4.6).toFixed(0)} kWh
+                    Uptime SLA: 99.98%
                   </span>
                 </div>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {FIVE_GATEWAYS.map((gw, idx) => {
-                    const Icons = [SunMedium, BatteryCharging, Gauge, ShieldCheck, Activity];
+                  {IPS_SOLUTIONS.map((sol, idx) => {
+                    const Icons = [Zap, ShieldCheck, SunMedium, BatteryCharging, Activity];
                     const Icon = Icons[idx];
                     return (
                       <div
-                        key={gw.id}
+                        key={sol.id}
                         className="flex items-center justify-between rounded-2xl border border-ips-line bg-ips-paper/50 p-3.5"
                       >
                         <div className="flex items-center gap-3">
                           <span
                             className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-sm"
-                            style={{ background: gw.gradient }}
+                            style={{ background: sol.gradient }}
                           >
                             <Icon size={18} />
                           </span>
                           <div>
-                            <p className="text-sm font-extrabold text-ips-navy">{gw.title}</p>
+                            <p className="text-sm font-extrabold text-ips-navy">{sol.title}</p>
                             <p className="text-[11px] font-semibold text-ips-muted">
-                              {gw.metricLabel}: <span className="text-ips-navy">{gw.metricValue}</span>
+                              {sol.metricLabel}: <span className="text-ips-navy">{sol.metricValue}</span>
                             </p>
                           </div>
                         </div>
