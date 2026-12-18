@@ -1,5 +1,7 @@
-import { ArrowRight, Award, Users, Zap, Globe2 } from 'lucide-react';
+import { ArrowRight, Target, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { IPS_CONTACT } from '../data/powerSystemData';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 export function AboutPage() {
   return (
@@ -7,37 +9,18 @@ export function AboutPage() {
       <div className="frame">
         <div className="max-w-3xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">
-            About IPS
+            About Integrated Power Systems
           </p>
           <h1 className="display mt-3 text-[clamp(2.2rem,1.4rem+2.8vw,3.6rem)] text-ips-navy">
-            Built to put clean power{' '}
-            <span className="text-ips-blue">to work for every site.</span>
+            Your Trusted Partner for{' '}
+            <span className="text-ips-blue">Complete Power Solutions</span>
           </h1>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-ips-muted">
-            We are an integrated solar EPC and clean-energy engineering company combining Tier-1
-            photovoltaics, lithium iron phosphate storage, power electronics, and 24/7 telemetry
-            into one accountable system.
+            At Integrated Power Systems (IPS), we understand that uninterrupted power and reliable
+            energy are essential for homes, businesses and industries. We provide comprehensive
+            power backup, voltage protection and renewable energy solutions designed to meet
+            different customer requirements.
           </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { icon: Zap, val: '85+ MWp', label: 'Engineered solar & hybrid capacity' },
-            { icon: Globe2, val: '1,200+', label: 'Commercial & residential sites' },
-            { icon: Award, val: '99.98%', label: 'Fleet uptime across managed microgrids' },
-            { icon: Users, val: '24/7', label: 'Dedicated SCADA monitoring & AMC' },
-          ].map((stat) => {
-            const Icon = stat.icon;
-            return (
-              <div key={stat.label} className="ips-card p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-ips-sky text-ips-blue">
-                  <Icon size={20} />
-                </span>
-                <p className="mt-4 text-3xl font-extrabold text-ips-navy">{stat.val}</p>
-                <p className="mt-1 text-xs font-semibold text-ips-muted">{stat.label}</p>
-              </div>
-            );
-          })}
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -59,38 +42,65 @@ export function AboutPage() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <div className="ips-card p-8 space-y-4">
-            <h2 className="text-2xl font-extrabold text-ips-navy">Why we built the Unified Power Core</h2>
+            <h2 className="text-2xl font-extrabold text-ips-navy">
+              What Sets Integrated Power Systems Apart
+            </h2>
             <p className="text-sm leading-relaxed text-ips-muted">
-              For decades, facility owners had to coordinate four disconnected systems: grid utility
-              feeders, diesel generators, legacy lead-acid UPS banks, and standalone rooftop panels
-              that stopped working during power cuts.
+              Our product portfolio includes Online UPS, Servo Voltage Stabilizers, Solar Rooftop
+              Systems, Home Inverters, Batteries, Isolation Transformers and other electrical power
+              protection equipment.
             </p>
             <p className="text-sm leading-relaxed text-ips-muted">
-              IPS replaces that fragmentation with a single engineered architecture—where solar
-              generation, LFP storage, DG synchronization, and net metering operate as one living
-              grid.
+              We work with customers across residential, commercial, healthcare, industrial and
+              institutional sectors, helping them identify suitable products and implement
+              dependable power solutions. Our commitment extends beyond supplying equipment—we focus
+              on proper product selection, installation, commissioning, preventive maintenance,
+              repairs and dependable after-sales support.
             </p>
           </div>
 
-          <div className="ips-card p-8 bg-ips-navy text-white border-ips-navy flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-ips-gold">
-                Our Engineering Promise
-              </p>
-              <h2 className="mt-3 text-2xl font-extrabold">
-                Zero shortcuts on cable sizing, earthing, or structural safety.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Every bolt, MC4 connector, SPD, and battery module in your plant is documented in an
-                as-built engineering dossier and backed by real-time performance telemetry.
+          <div className="space-y-4">
+            <div className="ips-card p-7 bg-white">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-ips-blue text-white">
+                  <Target size={18} />
+                </span>
+                <h2 className="text-xl font-extrabold text-ips-navy">Our Mission</h2>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ips-muted">
+                To deliver reliable, efficient and practical power solutions that help homes,
+                businesses and industries operate with confidence.
               </p>
             </div>
-            <div className="mt-6">
-              <Link to="/contact" className="ips-btn ips-btn-gold text-sm">
-                Contact IPS Engineering <ArrowRight size={15} />
-              </Link>
+
+            <div className="ips-card p-7 bg-ips-navy text-white border-ips-navy">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-ips-gold text-ips-navy">
+                  <Eye size={18} />
+                </span>
+                <h2 className="text-xl font-extrabold">Our Vision</h2>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                To become a trusted power solutions partner by providing quality products,
+                technical expertise and customer-focused service.
+              </p>
             </div>
           </div>
+        </div>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/products" className="ips-btn ips-btn-blue text-sm">
+            Explore All Products <ArrowRight size={15} />
+          </Link>
+          <a
+            href={IPS_CONTACT.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ips-btn bg-[#25D366] text-white hover:bg-[#1ebe5d] text-sm"
+          >
+            <WhatsAppIcon size={17} />
+            WhatsApp IPS
+          </a>
         </div>
       </div>
     </div>

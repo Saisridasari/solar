@@ -10,6 +10,7 @@ import {
   ArrowRight,
   Phone,
   Layers,
+  BatteryCharging,
 } from 'lucide-react';
 import { IPS_CONTACT, IPS_PRODUCTS, ProductItem } from '../data/powerSystemData';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
@@ -22,34 +23,21 @@ const FILTER_TABS: Array<{
   desc: string;
   icon: typeof Zap;
 }> = [
+  { id: 'all', label: 'All 6 Products', desc: 'Complete IPS range', icon: Layers },
+  { id: 'solar', label: 'Solar Systems', desc: 'On-Grid · Off-Grid · Hybrid', icon: SunMedium },
+  { id: 'ups', label: 'Online UPS', desc: '1kVA to 120kVA+', icon: Zap },
+  { id: 'stabilizer', label: 'Servo Stabilizers', desc: 'Voltage regulation', icon: ShieldCheck },
   {
-    id: 'all',
-    label: 'All 6 Products',
-    desc: 'Complete IPS hardware range',
-    icon: Layers,
+    id: 'inverter-battery',
+    label: 'Inverters & Batteries',
+    desc: 'SMF · Tubular · Home UPS',
+    icon: BatteryCharging,
   },
-  {
-    id: 'backup',
-    label: 'UPS, Inverter & Batteries',
-    desc: 'Online UPS · Inverters · Tubular & SMF',
-    icon: Zap,
-  },
-  {
-    id: 'conditioning',
-    label: 'Stabilizer, Isolation & CVT',
-    desc: 'Servo Stabilizer · Isolation · CVT',
-    icon: ShieldCheck,
-  },
-  {
-    id: 'solar',
-    label: 'Solar Systems',
-    desc: 'On-Grid · Off-Grid · Hybrid PV',
-    icon: SunMedium,
-  },
+  { id: 'conditioning', label: 'Isolation & CVT', desc: 'Electrical protection', icon: ShieldCheck },
 ];
 
 function getProductWhatsappUrl(productName: string) {
-  const msg = `Hi IPS Team, I would like details and pricing for: ${productName}`;
+  const msg = `Hi IPS Team, I would like details and a quotation for: ${productName}`;
   return `https://wa.me/${IPS_CONTACT.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -66,11 +54,12 @@ export function ProductsPage() {
         g.label.toLowerCase().includes(q) ||
         g.brands.some((b) => b.toLowerCase().includes(q))
     );
+    const matchesList = p.listItems.some((it) => it.toLowerCase().includes(q));
     const matchesSearch =
       !q ||
       p.name.toLowerCase().includes(q) ||
       p.plainSummary.toLowerCase().includes(q) ||
-      p.bestFor.some((b) => b.toLowerCase().includes(q)) ||
+      matchesList ||
       Boolean(matchesBrands);
     return matchesCat && matchesSearch;
   });
@@ -82,20 +71,16 @@ export function ProductsPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">
-              IPS Product Catalog
+              Our Products &amp; Power Solutions
             </p>
             <h1 className="display mt-3 text-[clamp(2.1rem,1.4rem+2.6vw,3.5rem)] text-ips-navy">
-              Simple, reliable{' '}
-              <span className="text-ips-blue">power &amp; solar products</span>
+              Complete Power Solutions{' '}
+              <span className="text-ips-blue">Under One Roof</span>
             </h1>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-ips-muted">
-              Explore our 6 core product lines—from <strong className="text-ips-navy">Online UPS</strong>,{' '}
-              <strong className="text-ips-navy">Servo Stabilizer</strong>,{' '}
-              <strong className="text-ips-navy">Solar Systems</strong>,{' '}
-              <strong className="text-ips-navy">Isolation Transformer</strong>, and{' '}
-              <strong className="text-ips-navy">CVT</strong> to{' '}
-              <strong className="text-ips-navy">Inverter &amp; Batteries</strong> with authorized
-              OEM brands.
+              Explore our comprehensive range of Solar Power Systems, Online UPS Systems, Servo
+              Voltage Stabilizers, Inverters &amp; Home UPS, Batteries, and Isolation Transformers
+              &amp; CVT.
             </p>
           </div>
 
@@ -110,8 +95,8 @@ export function ProductsPage() {
           </a>
         </div>
 
-        {/* Simple Category Filter Cards */}
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Category Tabs */}
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           {FILTER_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = catFilter === tab.id;
@@ -120,24 +105,24 @@ export function ProductsPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setCatFilter(tab.id)}
-                className={`text-left rounded-[22px] border p-4 transition-all ${
+                className={`text-left rounded-[20px] border p-3.5 transition-all ${
                   active
                     ? 'border-ips-blue bg-ips-navy text-white shadow-lg ring-2 ring-ips-blue/25'
                     : 'border-ips-line bg-white text-ips-navy hover:border-ips-blue/50 hover:bg-ips-sky/40'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5">
                   <span
-                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${
                       active ? 'bg-ips-gold text-ips-navy' : 'bg-ips-sky text-ips-blue'
                     }`}
                   >
-                    <Icon size={18} />
+                    <Icon size={16} />
                   </span>
-                  <div>
-                    <p className="text-sm font-extrabold">{tab.label}</p>
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold leading-tight">{tab.label}</p>
                     <p
-                      className={`text-[11px] leading-snug ${
+                      className={`text-[10px] leading-tight truncate ${
                         active ? 'text-slate-300' : 'text-ips-muted'
                       }`}
                     >
@@ -161,23 +146,23 @@ export function ProductsPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by product or brand (e.g. Elnova, APC, Exide, Quanta, Servo, CVT)..."
+              placeholder="Search by product, application or brand (e.g. Solar, CT Scan, Elnova, APC, Exide, Quanta, CVT)..."
               className="w-full rounded-xl bg-ips-paper/70 py-2.5 pl-10 pr-4 text-sm text-ips-navy outline-none focus:bg-white focus:ring-2 focus:ring-ips-blue/20"
             />
           </div>
           <p className="text-xs font-bold text-ips-muted shrink-0">
             Showing <strong className="text-ips-navy">{filtered.length}</strong> of{' '}
-            {IPS_PRODUCTS.length} products
+            {IPS_PRODUCTS.length} product categories
           </p>
         </div>
 
-        {/* 6 Product Cards */}
+        {/* Product Cards */}
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => (
             <article
               key={product.id}
               id={product.id}
-              className="scroll-mt-28 ips-card overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300"
+              className="scroll-mt-28 ips-card overflow-hidden flex flex-col justify-between bg-white hover:-translate-y-1 transition-transform duration-300"
             >
               <div>
                 <div className="relative h-56 overflow-hidden bg-ips-navy">
@@ -187,10 +172,10 @@ export function ProductsPage() {
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-ips-blue shadow-sm border border-ips-line">
-                    {product.categoryLabel}
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-ips-navy/90 px-3 py-1 text-[11px] font-extrabold text-ips-gold shadow-sm">
+                    {product.num} · {product.categoryLabel}
                   </span>
-                  <span className="absolute right-3.5 top-3.5 rounded-full bg-ips-gold px-3 py-1 text-[10px] font-extrabold text-ips-navy shadow-sm">
+                  <span className="absolute right-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-[10px] font-extrabold text-ips-navy shadow-sm">
                     {product.capacityLabel}
                   </span>
                 </div>
@@ -206,7 +191,22 @@ export function ProductsPage() {
                     {product.plainSummary}
                   </p>
 
-                  {/* Authorized Brands List (if applicable) */}
+                  {/* Product List / Applications */}
+                  <div className="mt-4">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-ips-blue mb-2">
+                      {product.listTitle}:
+                    </p>
+                    <ul className="space-y-1.5">
+                      {product.listItems.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs font-semibold text-ips-ink">
+                          <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-emerald-600" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Authorized Brands */}
                   {product.brandGroups && (
                     <div className="mt-4 space-y-2.5 rounded-2xl border border-ips-line bg-ips-paper/80 p-3.5">
                       {product.brandGroups.map((group) => (
@@ -228,23 +228,6 @@ export function ProductsPage() {
                       ))}
                     </div>
                   )}
-
-                  {/* Best Suited For */}
-                  <div className="mt-4">
-                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-ips-muted mb-1.5">
-                      Best suited for:
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {product.bestFor.map((place) => (
-                        <span
-                          key={place}
-                          className="rounded-full border border-ips-line bg-white px-2.5 py-0.5 text-[11px] font-bold text-ips-navy"
-                        >
-                          {place}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </div>
 
@@ -310,7 +293,7 @@ export function ProductsPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-ips-sky px-3 py-1 text-[11px] font-extrabold text-ips-blue">
-                      {selectedProduct.categoryLabel}
+                      {selectedProduct.num} · {selectedProduct.categoryLabel}
                     </span>
                     <span className="rounded-full bg-ips-cream border border-ips-gold/40 px-3 py-1 text-[11px] font-extrabold text-ips-gold-deep">
                       {selectedProduct.capacityLabel}
@@ -323,7 +306,7 @@ export function ProductsPage() {
 
                 <div className="rounded-2xl bg-ips-paper border border-ips-line p-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-ips-blue">
-                    How it helps you
+                    Overview
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-ips-ink">
                     {selectedProduct.howItHelps}
@@ -374,7 +357,7 @@ export function ProductsPage() {
                     className="flex-1 ips-btn bg-[#25D366] text-white hover:bg-[#1ebe5d] !min-h-[46px] text-sm"
                   >
                     <WhatsAppIcon size={18} />
-                    Ask Pricing on WhatsApp
+                    Get Quotation on WhatsApp
                   </a>
                   <a
                     href={IPS_CONTACT.phoneTel}

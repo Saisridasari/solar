@@ -2,14 +2,16 @@ export const IPS_CONTACT = {
   companyName: 'Integrated Power Systems',
   shortName: 'IPS',
   contactPerson: 'Laxman.V',
+  website: 'https://upsbatterymart.com',
+  email: 'sales@upsbatterymart.com',
+  secondaryEmail: 'ipowersys@yahoo.com',
   phoneDisplay: '+91 95336 47797',
   phoneTel: 'tel:+919533647797',
   secondaryPhoneDisplay: '+91 96527 42757',
   secondaryPhoneTel: 'tel:+919652742757',
   whatsappNumber: '919533647797',
   whatsappUrl:
-    'https://wa.me/919533647797?text=Hi%20IPS%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20power%20and%20solar%20products.',
-  email: 'ipowersys@yahoo.com',
+    'https://wa.me/919533647797?text=Hi%20IPS%20Team%2C%20I%20would%20like%20a%20free%20consultation%20for%20power%20%26%20solar%20solutions.',
   address: 'P No: 889, Asbestos Colony, Jagathgiri Gutta, Hyderabad 500 037',
   googleMapsUrl: 'https://maps.app.goo.gl/qWAriTjsGQmfHnoV8',
   hours: 'Support & Emergency Response Available 24/7',
@@ -23,502 +25,510 @@ export interface BrandGroup {
 
 export interface ProductItem {
   id: string;
+  num: string;
   name: string;
-  category: 'backup' | 'conditioning' | 'solar';
+  category: 'solar' | 'ups' | 'stabilizer' | 'inverter-battery' | 'conditioning';
   categoryLabel: string;
   badge: string;
   plainSummary: string;
   howItHelps: string;
   capacityLabel: string;
   image: string;
-  bestFor: string[];
+  listTitle: string;
+  listItems: string[];
   brandGroups?: BrandGroup[];
   specs: string[];
 }
 
-export interface SolutionPillar {
+export interface IndustrySolution {
   id: string;
   title: string;
-  shortTitle: string;
-  tagline: string;
   description: string;
+  solutions: string[];
   gradient: string;
-  productsUsed: string[];
-  specs: string[];
-  metricLabel: string;
-  metricValue: string;
   image: string;
 }
 
-export interface LifecycleService {
-  step: string;
+export interface AdvantageItem {
   title: string;
-  subtitle: string;
   description: string;
 }
 
-export interface JourneyStep {
-  num: string;
+export interface ProjectHighlight {
+  id: string;
   title: string;
-  description: string;
-  footnote: string;
-}
-
-export interface ComparisonChapter {
-  chapter: number;
-  title: string;
-  quote: string;
-  withoutIps: string;
-  withIps: string;
-  impactBadge: string;
+  category: string;
+  location: string;
+  capacity: string;
+  image: string;
+  preservePoster?: boolean;
 }
 
 export interface FaqItem {
   question: string;
   answer: string;
-  category: 'Online UPS & Inverters' | 'Batteries & Solar' | 'Servo, Isolation & CVT' | 'Service & AMC';
+  category: 'General & Solar' | 'Online UPS & Stabilizers' | 'Batteries & Inverters' | 'Service & Quotes';
 }
+
+export const HERO_TRUST_INDICATORS = [
+  { value: 'Complete', label: 'Power Solutions' },
+  { value: 'Home & Ind.', label: 'Residential & Industrial Applications' },
+  { value: 'Turnkey', label: 'Professional Installation' },
+  { value: '24/7', label: 'Service & Maintenance Support' },
+];
+
+export const MARQUEE_ITEMS = [
+  'Solar Power Systems (On-Grid · Off-Grid · Hybrid)',
+  'Online UPS Systems (1kVA to 120kVA+ · Elnova · Microtek · Fuji · Emerson · APC)',
+  'Servo Voltage Stabilizers (Hospitals · CNC · Manufacturing)',
+  'Inverters & Home UPS (Pure Sine Wave · Heavy-Duty · Commercial)',
+  'Batteries (SMF · Tubular · VRLA · Exide · Amaron · Quanta · Luminous)',
+  'Isolation Transformers & CVT (Medical & Precision Protection)',
+  'Installation · Commissioning · AMC · Preventive Care · Rentals',
+];
 
 export const IPS_PRODUCTS: ProductItem[] = [
   {
-    id: 'online-ups',
-    name: 'Online UPS',
-    category: 'backup',
-    categoryLabel: 'Power Backup',
-    badge: '0 ms Transfer Time',
+    id: 'solar-systems',
+    num: '01',
+    name: 'Solar Power Systems',
+    category: 'solar',
+    categoryLabel: 'Solar Energy',
+    badge: 'On-Grid · Off-Grid · Hybrid',
     plainSummary:
-      'True double-conversion Online UPS delivering pure, uninterrupted sine-wave power with zero switchover delay.',
+      'Harness solar energy and reduce your dependence on conventional electricity.',
     howItHelps:
-      'Continuously filters incoming utility power and isolates sensitive medical, lab, IT, and industrial equipment so power cuts or surges never interrupt operations.',
-    capacityLabel: '1 kVA – 200+ kVA',
+      'We help customers understand system requirements, select suitable equipment and plan solar installations across residential, commercial and industrial rooftops.',
+    capacityLabel: 'Residential · Commercial · Industrial',
+    image: '/images/solar-hybrid.jpg',
+    listTitle: 'Solutions include',
+    listItems: [
+      'Residential Rooftop Solar Systems',
+      'Commercial Solar Systems',
+      'Industrial Solar Installations',
+      'On-Grid Solar Systems',
+      'Off-Grid Solar Systems',
+      'Hybrid Solar Solutions',
+      'Solar Inverters and Accessories',
+    ],
+    specs: [
+      'System Types: On-Grid, Off-Grid & Hybrid Solar Solutions',
+      'Applications: Residential Rooftop, Commercial & Industrial Plants',
+      'Scope: Requirement assessment, equipment selection & installation',
+      'Includes: Solar inverters, panels, mounting & accessories',
+    ],
+  },
+  {
+    id: 'online-ups',
+    num: '02',
+    name: 'Online UPS Systems',
+    category: 'ups',
+    categoryLabel: 'Critical Backup',
+    badge: '1kVA to 120kVA+',
+    plainSummary:
+      'Reliable and continuous power protection for critical equipment and sensitive applications.',
+    howItHelps:
+      'True double-conversion Online UPS systems keep CT scanners, MRI units, labs, data centres and industrial automation running with zero interruption.',
+    capacityLabel: '1kVA to 120kVA & Custom',
     image: '/images/hero-ups-room.jpg',
-    bestFor: ['Hospitals & ICUs', 'Server Rooms & IT', 'Diagnostic Labs & CNC'],
+    listTitle: 'Applications',
+    listItems: [
+      'Hospitals and Diagnostic Centres',
+      'CT Scan and MRI Equipment',
+      'Laboratories',
+      'IT Infrastructure and Data Centres',
+      'Offices and Commercial Establishments',
+      'Industrial Equipment',
+    ],
     brandGroups: [
       {
-        label: 'Authorized Online UPS Brands',
+        label: 'Available Online UPS Brands',
         brands: ['Elnova', 'Microtek', 'Fuji', 'Emerson', 'APC'],
       },
     ],
     specs: [
-      'Topology: True Online Double-Conversion (Pure Sine Wave)',
-      'Transfer Time: 0 ms — zero flicker during grid failure',
-      'Brands Available: Elnova, Microtek, Fuji, Emerson & APC',
-      'Battery Pairing: External Exide & Quanta SMF / Tubular banks',
+      'Available Capacities: 1kVA to 120kVA & project-specific configurations',
+      'Brands: Elnova, Microtek, Fuji, Emerson, APC & other available makes',
+      'Applications: Hospitals, CT/MRI, Labs, IT Data Centres & Industries',
+      'Support: Installation, commissioning, AMC & rental availability',
     ],
   },
   {
     id: 'servo-stabilizer',
-    name: 'Servo Stabilizer',
-    category: 'conditioning',
-    categoryLabel: 'Power Conditioning',
-    badge: '±1% Voltage Accuracy',
+    num: '03',
+    name: 'Servo Voltage Stabilizers',
+    category: 'stabilizer',
+    categoryLabel: 'Voltage Regulation',
+    badge: 'Automatic Regulation',
     plainSummary:
-      'Microprocessor-controlled Servo Voltage Stabilizer that corrects high or low grid voltage before equipment is damaged.',
+      'Protect electrical equipment against voltage fluctuations with suitable automatic voltage regulation solutions.',
     howItHelps:
-      'Monitors incoming mains continuously and regulates voltage smoothly using heavy-duty copper windings—preventing costly motor burnouts and compressor trips.',
-    capacityLabel: '3 kVA – 500+ kVA',
+      'Available in different capacities and configurations according to load requirements—protecting CNC machines, diagnostic scanners and plant machinery.',
+    capacityLabel: 'Load-Matched Capacities',
     image: '/images/power-conditioning.jpg',
-    bestFor: ['Manufacturing Plants', 'Medical Imaging (CT/MRI)', 'HVAC & Chillers'],
+    listTitle: 'Applications',
+    listItems: [
+      'Hospitals',
+      'Manufacturing Industries',
+      'CNC Machines',
+      'Commercial Buildings',
+      'Diagnostic Equipment',
+      'Industrial Machinery',
+    ],
     specs: [
-      'Regulation: High-precision ±1% servo motor control',
-      'Configurations: Single-phase & Three-phase (Air & Oil cooled)',
-      'Protection: Built-in high/low voltage cut-off & overload trip',
-      'Winding: Heavy-duty copper core for continuous industrial duty',
+      'Configurations: Single-phase & Three-phase according to load requirements',
+      'Applications: Hospitals, Manufacturing, CNC, Commercial & Diagnostics',
+      'Protection: Shields machinery against severe sags and surges',
+      'Installation: Full site load evaluation & commissioning',
     ],
   },
   {
-    id: 'solar-systems',
-    name: 'Solar Systems',
-    category: 'solar',
-    categoryLabel: 'Solar Generation',
-    badge: 'Clean Renewable Power',
+    id: 'inverters-home-ups',
+    num: '04',
+    name: 'Inverters & Home UPS',
+    category: 'inverter-battery',
+    categoryLabel: 'Power Backup',
+    badge: 'Home & Commercial',
     plainSummary:
-      'Complete On-Grid, Off-Grid, and Hybrid rooftop solar power systems engineered to cut monthly electricity bills.',
+      'Dependable power backup solutions for residential and commercial applications.',
     howItHelps:
-      'Generates clean electricity directly from sunlight to run daytime loads, export surplus power to the grid, or recharge backup battery banks automatically.',
-    capacityLabel: '3 kWp – 500+ kWp',
-    image: '/images/solar-hybrid.jpg',
-    bestFor: ['Homes & Villas', 'Factories & Warehouses', 'Hospitals & Offices'],
-    specs: [
-      'Architectures: On-Grid, Off-Grid & Hybrid Solar Systems',
-      'Modules: High-efficiency Mono-PERC & TOPCon panels',
-      'Output Warranty: 25-year linear solar power performance warranty',
-      'Turnkey Scope: Site survey, mounting, net-metering & commissioning',
-    ],
-  },
-  {
-    id: 'isolation-transformer',
-    name: 'Isolation Transformer',
-    category: 'conditioning',
-    categoryLabel: 'Power Conditioning',
-    badge: 'Galvanic Safety Shield',
-    plainSummary:
-      'Ultra-Isolation Transformer providing complete line-to-load electrical isolation and neutral-to-earth noise suppression.',
-    howItHelps:
-      'Blocks high-frequency spikes, switching transients, and earth leakage currents—protecting delicate medical equipment, CNC controllers, and operators.',
-    capacityLabel: '1 kVA – 250 kVA',
-    image: '/images/product-isolation-transformer.jpg',
-    bestFor: ['Hospitals & OTs', 'CNC & Robotics', 'Precision Laboratories'],
-    specs: [
-      'Protection: Complete galvanic primary-to-secondary isolation',
-      'Noise Attenuation: Suppresses common-mode & transverse-mode spikes',
-      'Construction: Copper-wound core with electrostatic Faraday shield',
-      'Safety: Eliminates earth-loop voltage & operator shock hazards',
-    ],
-  },
-  {
-    id: 'cvt',
-    name: 'CVT (Constant Voltage Transformer)',
-    category: 'conditioning',
-    categoryLabel: 'Power Conditioning',
-    badge: 'Instant Solid-State',
-    plainSummary:
-      'Ferro-resonant Constant Voltage Transformer delivering instantaneous cycle-by-cycle voltage correction with zero moving parts.',
-    howItHelps:
-      'Absorbs sudden brownouts, surges, and electrical noise instantaneously without mechanical relays—ideal for sensitive benchtop instruments and PLCs.',
-    capacityLabel: '500 VA – 10 kVA',
-    image: '/images/product-cvt.jpg',
-    bestFor: ['Diagnostic Analyzers', 'Billing & POS Systems', 'Industrial PLCs'],
-    specs: [
-      'Principle: Ferro-resonant regulation with zero moving parts',
-      'Response: Instantaneous correction against sags & spikes',
-      'Filtering: Built-in harmonic attenuation & short-circuit limiting',
-      'Reliability: Maintenance-free continuous 24/7 operation',
-    ],
-  },
-  {
-    id: 'inverter-batteries',
-    name: 'Inverter & Batteries',
-    category: 'backup',
-    categoryLabel: 'Inverter & Battery Banks',
-    badge: 'Homes & Offices',
-    plainSummary:
-      'Pure sine-wave Inverters paired with long-life Tubular Inverter Batteries and maintenance-free SMF Batteries from India’s top brands.',
-    howItHelps:
-      'Keeps lights, fans, computers, Wi-Fi, and commercial equipment running quietly during power cuts, with genuine manufacturer-warranty batteries sized to your exact backup hours.',
-    capacityLabel: '700 VA – 50 kVA · 7 Ah – 220 Ah',
+      'Clean pure sine-wave and heavy-duty inverters sized accurately for homes, offices, clinics and commercial showrooms.',
+    capacityLabel: 'Home to High-Capacity',
     image: '/images/product-inverter-batteries.jpg',
-    bestFor: ['Homes & Apartments', 'Offices & Clinics', 'Online UPS Racks'],
+    listTitle: 'Product range',
+    listItems: [
+      'Home UPS',
+      'Pure Sine Wave Inverters',
+      'Heavy-Duty Inverters',
+      'Commercial Inverters',
+      'Higher Capacity Inverters',
+    ],
     brandGroups: [
       {
-        label: 'Inverters',
+        label: 'Inverter Brands',
+        brands: ['Exide', 'Amaron', 'Microtek', 'Luminous'],
+      },
+    ],
+    specs: [
+      'Range: Home UPS, Pure Sine Wave, Heavy-Duty & Higher Capacity',
+      'Brands: Microtek, Luminous, Exide, Amaron & other available brands',
+      'Applications: Residential homes, offices, shops & institutions',
+      'Service: Installation, repairs, battery pairing & AMC',
+    ],
+  },
+  {
+    id: 'batteries',
+    num: '05',
+    name: 'Batteries',
+    category: 'inverter-battery',
+    categoryLabel: 'Energy Storage',
+    badge: 'SMF · Tubular · VRLA',
+    plainSummary:
+      'Explore batteries for UPS systems, inverters and other power backup applications.',
+    howItHelps:
+      'Genuine OEM batteries across SMF, Tubular, VRLA, Industrial UPS, Inverter and Automotive categories, subject to availability.',
+    capacityLabel: 'UPS · Inverter · Industrial',
+    image: '/images/battery-banks.jpg',
+    listTitle: 'Product categories',
+    listItems: [
+      'SMF Batteries',
+      'Tubular Batteries',
+      'VRLA Batteries',
+      'Industrial UPS Batteries',
+      'Inverter Batteries',
+      'Automotive Batteries',
+    ],
+    brandGroups: [
+      {
+        label: 'Inverter & Tubular Battery Brands',
         brands: ['Exide', 'Amaron', 'Microtek', 'Luminous'],
       },
       {
-        label: 'Inverter Batteries',
-        brands: ['Exide', 'Amaron', 'Microtek', 'Luminous'],
-      },
-      {
-        label: 'SMF Batteries',
+        label: 'SMF Battery Brands',
         brands: ['Exide', 'Quanta'],
       },
     ],
     specs: [
-      'Inverters: Exide, Amaron, Microtek & Luminous (Home & High-KVA)',
-      'Inverter Batteries: Exide, Amaron, Microtek & Luminous deep-cycle Tubular',
-      'SMF Batteries: Exide & Quanta sealed maintenance-free VRLA',
-      'Installation: Clean copper busbar/cable racking with warranty registration',
+      'Categories: SMF, Tubular, VRLA, Industrial UPS, Inverter & Automotive',
+      'Brands: Exide, Amaron, Quanta, Luminous & Microtek (subject to availability)',
+      'Services: Battery replacement, testing, buyback & scrap purchase',
+      'Racking: Safe ventilated steel racks & copper interconnects',
+    ],
+  },
+  {
+    id: 'isolation-cvt',
+    num: '06',
+    name: 'Isolation Transformers & CVT',
+    category: 'conditioning',
+    categoryLabel: 'Electrical Protection',
+    badge: 'Galvanic & Voltage Shield',
+    plainSummary:
+      'Electrical isolation and voltage conditioning solutions for sensitive electrical and electronic equipment.',
+    howItHelps:
+      'Isolates medical devices, laboratories and industrial machinery from spikes, common-mode noise and neutral-to-earth voltage issues.',
+    capacityLabel: 'Medical & Industrial Grade',
+    image: '/images/product-isolation-transformer.jpg',
+    listTitle: 'Applications',
+    listItems: [
+      'Medical Equipment',
+      'Diagnostic Centres',
+      'Industrial Machinery',
+      'Laboratories',
+      'Commercial Electrical Systems',
+    ],
+    specs: [
+      'Isolation Transformers: Complete primary-to-secondary galvanic isolation',
+      'CVT: Instantaneous solid-state Constant Voltage Transformer conditioning',
+      'Applications: Medical devices, diagnostics, labs & industrial systems',
+      'Protection: Eliminates electrical spikes, surges & noise disturbances',
     ],
   },
 ];
 
-export const IPS_SERVICES: LifecycleService[] = [
+export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
   {
-    step: '01',
-    title: 'Sales',
-    subtitle: 'Genuine Brands • Authorized Supply',
+    id: 'healthcare',
+    title: 'Healthcare & Hospitals',
     description:
-      'Genuine Online UPS (Elnova, Microtek, Fuji, Emerson, APC), Servo Stabilizers, Solar Systems, Isolation Transformers, CVT, and Inverter & Batteries (Exide, Amaron, Microtek, Luminous, Quanta).',
-  },
-  {
-    step: '02',
-    title: 'Installation',
-    subtitle: 'Safe & Clean Commissioning',
-    description:
-      'Proper load calculation, cable & breaker sizing, earthing verification, battery racking, and full load testing by IPS technicians.',
-  },
-  {
-    step: '03',
-    title: 'Repair & Service',
-    subtitle: 'Rapid Field Diagnostics',
-    description:
-      'Fast on-site fault diagnostics, battery impedance testing, and genuine spare replacement to eliminate downtime.',
-  },
-  {
-    step: '04',
-    title: 'AMC',
-    subtitle: 'Annual Maintenance Contract',
-    description:
-      'Priority breakdown support and scheduled preventive care for hospitals, labs, offices, and factories.',
-  },
-  {
-    step: '05',
-    title: 'Preventive Maintenance',
-    subtitle: '6-Month Health Audits',
-    description:
-      'Bi-annual terminal torque checks, voltage calibration, thermal imaging, and battery health reports before faults happen.',
-  },
-  {
-    step: '06',
-    title: 'Power Rentals',
-    subtitle: 'Flexible Short-Term Backup',
-    description:
-      'On-demand rental Online UPS and backup capacity for events, shutdowns, projects, and urgent load expansion.',
-  },
-];
-
-export const HERO_METRICS = [
-  { value: '0 ms', label: 'Online UPS zero-flicker transfer' },
-  { value: '±1%', label: 'Servo Stabilizer voltage control' },
-  { value: '10+', label: 'trusted OEM brands stocked' },
-  { value: '24/7', label: 'field service & AMC support' },
-];
-
-export const MARQUEE_ITEMS = [
-  'Online UPS: Elnova · Microtek · Fuji · Emerson · APC',
-  'Inverters & Batteries: Exide · Amaron · Microtek · Luminous',
-  'SMF Batteries: Exide & Quanta Sealed Maintenance-Free',
-  'Precision Servo Voltage Stabilizers (Air & Oil Cooled)',
-  'Ultra-Isolation Transformers & Ferro-Resonant CVT',
-  'On-Grid, Off-Grid & Hybrid Rooftop Solar Systems',
-  '24/7 Installation, Repair, AMC & Power Rentals',
-];
-
-export const HERO_CORE_PILLARS = [
-  {
-    id: 'online-ups',
-    title: 'Online UPS',
-    subtitle: '0 ms Critical Backup',
-    desc: 'Elnova, Microtek, Fuji, Emerson & APC systems for zero-interruption loads.',
-    badge: '0 ms Transfer',
-    gradientText: 'linear-gradient(135deg, #1456C8 0%, #0745B4 45%, #021F6D 100%)',
-  },
-  {
-    id: 'solar-systems',
-    title: 'Solar Systems',
-    subtitle: 'Clean Solar Generation',
-    desc: 'On-Grid, Off-Grid & Hybrid PV arrays that lower monthly utility bills.',
-    badge: '25-Yr Output',
-    gradientText: 'linear-gradient(135deg, #FBB316 0%, #F58F04 50%, #D45F0A 100%)',
-  },
-  {
-    id: 'conditioning',
-    title: 'Servo · Iso · CVT',
-    subtitle: 'Power Conditioning',
-    desc: 'Servo Stabilizers, Isolation Transformers & CVT shield delicate machines.',
-    badge: '±1% Precision',
-    gradientText: 'linear-gradient(135deg, #D9AE45 0%, #B38728 55%, #8A6410 100%)',
-  },
-  {
-    id: 'inverter-batteries',
-    title: 'Inverter & Batteries',
-    subtitle: 'Reliable Storage',
-    desc: 'Exide, Amaron, Microtek, Luminous & Quanta tubular and SMF battery banks.',
-    badge: 'Long-Life Backup',
-    gradientText: 'linear-gradient(135deg, #5D1293 0%, #B11F9D 50%, #480478 100%)',
-  },
-];
-
-export const IPS_SOLUTIONS: SolutionPillar[] = [
-  {
-    id: 'online-ups-solution',
-    title: 'Online UPS & SMF Backup',
-    shortTitle: 'Online UPS',
-    tagline: '0 ms double-conversion power for hospitals, ICUs & server rooms',
-    description:
-      'Engineered with Elnova, Microtek, Fuji, Emerson, and APC Online UPS units paired with Exide & Quanta SMF battery racks—ensuring zero-millisecond continuity for life-saving medical devices and IT servers.',
+      'Reliable power protection for hospitals, diagnostic centres, laboratories and critical medical equipment.',
+    solutions: [
+      'Online UPS',
+      'Isolation Transformers',
+      'Servo Voltage Stabilizers',
+      'UPS Battery Banks',
+      'Preventive Maintenance',
+    ],
     gradient: 'linear-gradient(170deg, #A8293F 0%, #7F0620 45%, #4F0210 100%)',
-    productsUsed: ['Online UPS (Elnova, Microtek, Fuji, Emerson, APC)', 'SMF Batteries (Exide & Quanta)'],
-    specs: ['0 ms double-conversion transfer', 'Pure sine-wave output', 'Spill-proof SMF racks'],
-    metricLabel: 'Transfer Time',
-    metricValue: '0 ms',
     image: '/images/hero-ups-room.jpg',
   },
   {
-    id: 'power-conditioning-solution',
-    title: 'Servo, Isolation & CVT',
-    shortTitle: 'Conditioning',
-    tagline: 'Total voltage stabilization & spike isolation for sensitive equipment',
+    id: 'industries',
+    title: 'Industries & Manufacturing',
     description:
-      'Combines Servo Stabilizers, Ultra-Isolation Transformers, and Constant Voltage Transformers (CVT) to eliminate sags, surges, harmonics, and neutral-to-earth leakage for CNC machines, imaging labs, and PLCs.',
+      'Power protection and voltage regulation solutions for industrial machinery and manufacturing operations.',
+    solutions: [
+      'Industrial Online UPS',
+      'Three-Phase Servo Stabilizers',
+      'Isolation Transformers',
+      'Industrial Battery Banks',
+      'Power Quality Solutions',
+    ],
     gradient: 'linear-gradient(170deg, #4484E9 0%, #0745B4 45%, #021F6D 100%)',
-    productsUsed: ['Servo Stabilizer', 'Isolation Transformer', 'CVT'],
-    specs: ['±1% servo voltage accuracy', 'Galvanic line isolation', 'Instant ferro-resonant CVT'],
-    metricLabel: 'Voltage Control',
-    metricValue: '±1% Steady',
     image: '/images/product-isolation-transformer.jpg',
   },
   {
-    id: 'solar-solution',
-    title: 'Solar Systems Integration',
-    shortTitle: 'Solar PV',
-    tagline: 'On-Grid, Off-Grid & Hybrid rooftop solar tailored to your load',
+    id: 'commercial',
+    title: 'Commercial Establishments',
     description:
-      'Clean solar generation designed to cut daytime utility tariffs and feed backup batteries automatically—complete with mounting, net-metering approvals, and seamless inverter pairing.',
+      'Reliable power backup and energy solutions for offices, shops, commercial buildings and business establishments.',
+    solutions: [
+      'Online UPS',
+      'Inverters',
+      'Servo Stabilizers',
+      'Rooftop Solar Systems',
+      'Battery Backup',
+    ],
     gradient: 'linear-gradient(170deg, #5ED0DB 0%, #0FA6B4 45%, #008896 100%)',
-    productsUsed: ['Solar Systems', 'Inverter & Batteries'],
-    specs: ['On-Grid & Hybrid ready', '25-year panel output warranty', 'DISCOM net-metering support'],
-    metricLabel: 'Panel Warranty',
-    metricValue: '25 Years',
     image: '/images/solar-hybrid.jpg',
   },
   {
-    id: 'inverter-battery-solution',
-    title: 'Inverter & Battery Systems',
-    shortTitle: 'Inverter & Battery',
-    tagline: 'Dependable daily backup for homes, clinics & commercial offices',
+    id: 'residential',
+    title: 'Residential Customers',
     description:
-      'Matched combinations of Exide, Amaron, Microtek, and Luminous inverters with deep-cycle Tubular inverter batteries or Exide & Quanta SMF batteries—sized cleanly for your exact backup hours.',
+      'Practical power backup and renewable energy solutions for homes and apartments.',
+    solutions: [
+      'Home UPS',
+      'Inverters and Batteries',
+      'Residential Rooftop Solar',
+      'On-Grid Solar Systems',
+      'Solar Energy Consultation',
+    ],
     gradient: 'linear-gradient(170deg, #ED629D 0%, #D80B50 45%, #9C0035 100%)',
-    productsUsed: ['Inverters (Exide, Amaron, Microtek, Luminous)', 'Tubular & SMF Batteries'],
-    specs: ['Quiet pure sine-wave backup', 'Authorized OEM warranty', 'Neat rack & cable install'],
-    metricLabel: 'Capacity Range',
-    metricValue: '700 VA – 50 kVA',
     image: '/images/product-inverter-batteries.jpg',
   },
   {
-    id: 'amc-lifecycle-solution',
-    title: 'AMC, Service & Rentals',
-    shortTitle: '24/7 AMC Care',
-    tagline: 'Preventive checks, repairs & rental units under one SLA',
+    id: 'institutional',
+    title: 'Educational & Institutional Facilities',
     description:
-      'Bi-annual preventive maintenance, thermal & battery health diagnostics, rapid breakdown repair, and temporary rental UPS/backup units to keep every IPS-powered facility running 24/7.',
+      'Power backup and electrical protection for schools, colleges, offices and institutions.',
+    solutions: [
+      'Online UPS',
+      'Inverters',
+      'Batteries',
+      'Voltage Stabilizers',
+      'Maintenance Services',
+    ],
     gradient: 'linear-gradient(170deg, #A2AB5A 0%, #74852F 45%, #4F6619 100%)',
-    productsUsed: ['All Online UPS, Servo, Solar, Isolation, CVT & Battery Systems'],
-    specs: ['6-month preventive audits', 'Rapid technician dispatch', 'Flexible power rentals'],
-    metricLabel: 'Support Desk',
-    metricValue: '24/7 Live',
     image: '/images/engineering-team.jpg',
   },
 ];
 
-export const JOURNEY_STEPS: JourneyStep[] = [
+export const WHY_CHOOSE_ADVANTAGES: AdvantageItem[] = [
   {
-    num: '01',
-    title: 'Site Load & Voltage Audit',
-    description:
-      'Our engineers inspect your electrical panel, measure voltage fluctuations, check earthing resistance, and calculate exact kVA and backup-hour needs.',
-    footnote:
-      'Helps avoid undersized inverters or wrong battery types—matching the exact kVA and Ah rating to your equipment.',
+    title: 'Complete Power Solutions',
+    description: 'Multiple power backup, solar energy and voltage protection products from one provider.',
   },
   {
-    num: '02',
-    title: 'Select the right IPS Products & Brands',
-    description:
-      'Choose from Online UPS (Elnova, Microtek, Fuji, Emerson, APC), Servo Stabilizers, Solar Systems, Isolation Transformers, CVT, and Inverter & Batteries (Exide, Amaron, Microtek, Luminous, Quanta).',
-    footnote:
-      'Every unit is 100% genuine OEM-supplied with manufacturer warranty and transparent datasheet specs.',
+    title: 'Technical Expertise',
+    description: 'Guidance in selecting suitable equipment based on load requirements and applications.',
   },
   {
-    num: '03',
-    title: 'Clean Installation & Commissioning',
-    description:
-      'We install neat battery racks, copper busbar interconnects, DC/AC circuit breakers, and test full-load transfer and voltage regulation before handover.',
-    footnote:
-      'Completed neatly with zero messy wiring—whether a residential home, hospital ICU, or industrial bay.',
+    title: 'Quality Products',
+    description: 'Access to established manufacturers and recognized product brands.',
   },
   {
-    num: '04',
-    title: 'Preventive Care & 24/7 AMC Support',
-    description:
-      'Keep systems healthy year after year with 6-month preventive checks, battery impedance tests, and priority breakdown support.',
-    footnote:
-      'Need temporary extra power? IPS also provides fast rental Online UPS and backup units on demand.',
+    title: 'Professional Installation',
+    description: 'Installation, commissioning and technical support for applicable systems.',
+  },
+  {
+    title: 'After-Sales Service',
+    description: 'Support for troubleshooting, repairs, maintenance and equipment servicing.',
+  },
+  {
+    title: 'AMC & Preventive Maintenance',
+    description: 'Maintenance support to help customers maintain equipment performance and reduce unexpected downtime.',
+  },
+  {
+    title: 'Customer-Focused Approach',
+    description: 'Practical recommendations based on customer requirements rather than unnecessary equipment specifications.',
   },
 ];
 
-export const COMPARISON_CHAPTERS: ComparisonChapter[] = [
+export const IPS_SERVICES_LIST: string[] = [
+  'UPS Installation & Commissioning',
+  'Solar System Installation',
+  'Servo Stabilizer Installation',
+  'UPS Repairs & Troubleshooting',
+  'Inverter Repairs & Servicing',
+  'Battery Replacement',
+  'Comprehensive Annual Maintenance Contracts (AMC)',
+  'Preventive Maintenance',
+  'Extended Warranty Support',
+  'UPS and Inverter Rental Services',
+  'Battery Buyback and Scrap Purchase',
+];
+
+export const PROJECT_CATEGORIES: string[] = [
+  'Online UPS Installations',
+  'Servo Stabilizer Installations',
+  'Isolation Transformer Installations',
+  'Solar Rooftop Installations',
+  'Industrial Power Solutions',
+  'Battery Bank Installations',
+];
+
+export const PROJECT_HIGHLIGHTS: ProjectHighlight[] = [
   {
-    chapter: 1,
-    title: 'Sudden Power Cut',
-    quote: '“Grid drops during an ICU scan, server backup, or office work.”',
-    withoutIps: 'Computers reboot, medical monitors blink, and work is lost immediately.',
-    withIps: 'Online UPS (Elnova / Microtek / Fuji / Emerson / APC) holds load at 0 ms transfer.',
-    impactBadge: '0 ms Seamless Hold',
+    id: 'proj-littlestar',
+    title: '10kVA Online UPS with Isolation Transformer – Hospital Application',
+    category: 'Online UPS Installations',
+    location: 'Little Star Children Hospital, Kothagudem',
+    capacity: '10 kVA Online UPS + Isolation + Exide Safe+ SMF',
+    image: '/images/project-littlestar-hospital.jpg',
+    preservePoster: true,
   },
   {
-    chapter: 2,
-    title: 'Voltage Spikes & Low Voltage',
-    quote: '“Afternoon grid voltage dips to 165V or spikes above 265V.”',
-    withoutIps: 'AC compressors, CNC drives, and lab analyzers trip or burn out.',
-    withIps: 'Servo Stabilizer & CVT regulate output cleanly while Isolation Transformer blocks spikes.',
-    impactBadge: '±1% Steady Voltage',
+    id: 'proj-gowthami',
+    title: '20kVA Online UPS System – Hospital Application',
+    category: 'Online UPS Installations',
+    location: 'Gowthami Multi Speciality Hospital, Armoor',
+    capacity: '20 kVA 3-Phase Input / 1-Phase Output',
+    image: '/images/project-gowthami-hospital.jpg',
+    preservePoster: true,
   },
   {
-    chapter: 3,
-    title: 'Long Outages at Home or Office',
-    quote: '“Frequent 3–5 hour feeder cuts disrupt comfort and billing.”',
-    withoutIps: 'Under-sized batteries drain quickly or emit acid fumes indoors.',
-    withIps: 'Exide/Amaron/Microtek/Luminous Inverters + Tubular or Quanta SMF racks sustain hours cleanly.',
-    impactBadge: 'All-Day Backup',
+    id: 'proj-60kva',
+    title: '60kVA Online UPS with Isolation Transformer – Diagnostic Application',
+    category: 'Isolation Transformer Installations',
+    location: 'Diagnostic & Imaging Centre, Hyderabad',
+    capacity: '60 kVA Online UPS + Isolation Transformer',
+    image: '/images/hero-ups-room.jpg',
   },
   {
-    chapter: 4,
-    title: 'High Daytime Electricity Bills',
-    quote: '“Running daytime AC and machinery from utility supply costs a fortune.”',
-    withoutIps: 'Monthly utility bills keep climbing with every tariff revision.',
-    withIps: 'IPS Solar Systems generate daytime electricity cleanly and recharge batteries from sun.',
-    impactBadge: 'Solar Bill Savings',
+    id: 'proj-200kva',
+    title: '200kVA Servo Voltage Stabilizer – Hospital Application',
+    category: 'Servo Stabilizer Installations',
+    location: 'Multi-Speciality Hospital Wing, Telangana',
+    capacity: '200 kVA Three-Phase Servo Stabilizer',
+    image: '/images/power-conditioning.jpg',
   },
   {
-    chapter: 5,
-    title: 'Neutral-to-Earth Noise',
-    quote: '“Sensitive analyzers or PLCs show erratic readings and resets.”',
-    withoutIps: 'Common-mode electrical noise corrupts data and trips sensitive boards.',
-    withIps: 'IPS Ultra-Isolation Transformer provides full galvanic safety & noise attenuation.',
-    impactBadge: 'Clean Galvanic Shield',
+    id: 'proj-3kw-solar',
+    title: '3kW On-Grid Solar Installation – Residential Application',
+    category: 'Solar Rooftop Installations',
+    location: 'Residential Rooftop, Hyderabad',
+    capacity: '3 kW On-Grid Solar System',
+    image: '/images/solar-hybrid.jpg',
   },
   {
-    chapter: 6,
-    title: 'Maintenance & Emergencies',
-    quote: '“Who answers when a battery weakens or urgent capacity is needed?”',
-    withoutIps: 'Calling multiple unverified vendors with slow response and no spares.',
-    withIps: 'One 24/7 IPS team handles Repair, 6-month Preventive AMC, and Rental backup.',
-    impactBadge: '24/7 IPS Support',
+    id: 'proj-battery-bank',
+    title: 'Industrial SMF & Tubular Battery Bank Commissioning',
+    category: 'Battery Bank Installations',
+    location: 'Commercial & Healthcare Facilities',
+    capacity: 'Multi-Tier Copper Interconnected Banks',
+    image: '/images/battery-banks.jpg',
+  },
+];
+
+export const BRAND_CATEGORIES = [
+  {
+    category: 'UPS & Inverters',
+    brands: ['Microtek', 'Luminous', 'Exide', 'Amaron'],
+    note: 'Home UPS, Pure Sine Wave, Heavy-Duty & Commercial Inverters, plus other available brands.',
+  },
+  {
+    category: 'Batteries',
+    brands: ['Exide', 'Amaron', 'Quanta', 'Luminous', 'Microtek'],
+    note: 'SMF Batteries (Exide, Quanta), Tubular & Inverter Batteries (Exide, Amaron, Microtek, Luminous).',
+  },
+  {
+    category: 'Online UPS',
+    brands: ['Elnova', 'Microtek', 'Fuji', 'Emerson', 'APC'],
+    note: '1kVA to 120kVA+ Online UPS and other available project configurations.',
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
-    category: 'Online UPS & Inverters',
-    question: 'Which Online UPS brands does IPS supply and service?',
+    category: 'General & Solar',
+    question: 'What products does Integrated Power Systems offer?',
     answer:
-      'IPS supplies, installs, and maintains genuine Online UPS systems from Elnova, Microtek, Fuji, Emerson, and APC—ranging from 1 kVA compact units to 200+ kVA three-phase hospital and industrial systems.',
+      'IPS offers Online UPS, Servo Voltage Stabilizers, Solar Systems, Inverters, Batteries, Isolation Transformers and CVT solutions.',
   },
   {
-    category: 'Online UPS & Inverters',
-    question: 'What is the difference between an Online UPS and a Home/Commercial Inverter?',
+    category: 'General & Solar',
+    question: 'Does IPS provide solar installation services?',
     answer:
-      'An Online UPS (Elnova, Microtek, Fuji, Emerson, APC) has 0 ms transfer time and continuously cleans incoming voltage—essential for hospitals, ICUs, labs, servers, and CNC machines. A pure sine-wave Inverter (Exide, Amaron, Microtek, Luminous) switches in milliseconds and is ideal for lights, fans, offices, and appliances.',
+      'Yes. IPS provides solar system consultation, equipment supply and installation services for suitable residential and commercial applications—covering On-Grid, Off-Grid and Hybrid Solar solutions.',
   },
   {
-    category: 'Batteries & Solar',
-    question: 'Which Inverter and Battery brands are available under Inverter & Batteries?',
+    category: 'Online UPS & Stabilizers',
+    question: 'Does IPS supply Online UPS for hospitals?',
     answer:
-      'For Inverters and Tubular Inverter Batteries, we supply Exide, Amaron, Microtek, and Luminous. For Sealed Maintenance-Free (SMF / VRLA) batteries used in Online UPS and server racks, we supply genuine Exide and Quanta batteries.',
+      'Yes. IPS provides Online UPS (1kVA to 120kVA+ including Elnova, Microtek, Fuji, Emerson and APC) and associated Isolation Transformer & battery protection solutions for hospitals, diagnostic centres, CT/MRI rooms and other critical applications.',
   },
   {
-    category: 'Batteries & Solar',
-    question: 'When should I choose SMF Batteries (Exide / Quanta) vs Tubular Batteries?',
+    category: 'Online UPS & Stabilizers',
+    question: 'Does IPS provide industrial Servo Stabilizers?',
     answer:
-      'Choose Exide or Quanta SMF batteries for enclosed indoor Online UPS rooms, hospitals, and data racks where zero water topping and spill-proof operation are required. Choose Tubular Inverter Batteries (Exide, Amaron, Microtek, Luminous) for homes, shops, and solar off-grid backups facing frequent, long power cuts.',
+      'Yes. IPS offers Servo Voltage Stabilizers for industrial and commercial applications—including CNC machines, manufacturing plants, diagnostic equipment and hospitals—based on electrical load requirements.',
   },
   {
-    category: 'Batteries & Solar',
-    question: 'Can IPS Solar Systems work together with inverters and batteries?',
+    category: 'Batteries & Inverters',
+    question: 'Which inverter and battery brands does IPS work with?',
     answer:
-      'Yes. IPS designs On-Grid, Off-Grid, and Hybrid Solar Systems that power daytime loads directly, export surplus power where net-metering applies, and pair cleanly with your inverter and battery banks.',
+      'For Inverters and Inverter Batteries, IPS supplies Exide, Amaron, Microtek and Luminous. For SMF Batteries used in Online UPS systems and racks, we supply Exide and Quanta, subject to availability.',
   },
   {
-    category: 'Servo, Isolation & CVT',
-    question: 'How do Servo Stabilizer, Isolation Transformer, and CVT differ?',
+    category: 'Service & Quotes',
+    question: 'Does IPS provide UPS repair and maintenance?',
     answer:
-      'A Servo Stabilizer corrects wide high/low grid voltage fluctuations (±1% accuracy) for heavy loads and plants. An Isolation Transformer provides galvanic isolation to block electrical noise, spikes, and earth leakage. A CVT (Constant Voltage Transformer) provides instantaneous solid-state voltage regulation with zero moving parts for delicate instruments and PLCs.',
+      'Yes. IPS provides UPS troubleshooting, repair, preventive maintenance, battery replacement, extended warranty support, UPS/inverter rentals, battery buyback and AMC services, subject to equipment and service requirements.',
   },
   {
-    category: 'Service & AMC',
-    question: 'Does IPS provide installation, AMC, preventive checks, and rentals?',
+    category: 'Service & Quotes',
+    question: 'How can I get a quotation?',
     answer:
-      'Yes. Beyond genuine sales, IPS handles complete site installation, 6-month preventive maintenance checks, Annual Maintenance Contracts (AMC), fast on-site repairs, and short-term Online UPS / backup power rentals.',
+      'Contact IPS through phone (+91 95336 47797 / +91 96527 42757), email (sales@upsbatterymart.com) or WhatsApp and share your product requirement, capacity and application details. Our team will assist with suitable options and quotations.',
   },
 ];

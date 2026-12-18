@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, ExternalLink } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { IPS_CONTACT } from '../data/powerSystemData';
@@ -9,30 +9,43 @@ export function Footer() {
     <footer className="bg-ips-navy text-white">
       <div className="frame py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Brand Summary */}
+          {/* Brand Summary & Contact Details */}
           <div className="lg:col-span-5 space-y-5">
             <Link to="/" className="inline-block">
               <BrandLogo variant="dark" />
             </Link>
-            <p className="max-w-md text-sm leading-relaxed text-slate-300">
-              IPS (Integrated Power Systems) delivers reliable Online UPS, Servo Stabilizers,
-              Home &amp; High-KVA Inverters, Solar Systems, Tubular &amp; SMF Batteries, Isolation
-              Transformers, CVT, AMC, and Power Rentals.
-            </p>
+            <div>
+              <p className="text-sm font-extrabold text-ips-gold">
+                INTEGRATED POWER SYSTEMS (IPS)
+              </p>
+              <p className="mt-1 text-sm text-slate-200 font-semibold">
+                Powering Homes &amp; Industries
+              </p>
+              <p className="mt-1.5 max-w-md text-xs sm:text-sm leading-relaxed text-slate-300">
+                Complete Power Backup, Voltage Protection &amp; Solar Energy Solutions.
+              </p>
+            </div>
+
             <div className="space-y-2.5 text-xs text-slate-300">
-              <p className="flex items-start gap-2">
-                <MapPin size={15} className="mt-0.5 shrink-0 text-ips-gold" />
-                <span>
-                  <strong className="text-white">Address:</strong> {IPS_CONTACT.address}{' '}
-                  <a
-                    href={IPS_CONTACT.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-ips-gold hover:underline ml-1"
-                  >
-                    Map <ExternalLink size={11} />
-                  </a>
-                </span>
+              <p className="flex items-center gap-2">
+                <Globe size={15} className="shrink-0 text-ips-gold" />
+                <a
+                  href={IPS_CONTACT.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {IPS_CONTACT.website}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail size={15} className="shrink-0 text-ips-gold" />
+                <a
+                  href={`mailto:${IPS_CONTACT.email}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {IPS_CONTACT.email}
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <Phone size={15} className="shrink-0 text-ips-gold" />
@@ -46,20 +59,25 @@ export function Footer() {
                     className="hover:text-white transition-colors"
                   >
                     {IPS_CONTACT.secondaryPhoneDisplay}
-                  </a>{' '}
-                  ({IPS_CONTACT.contactPerson})
+                  </a>
                 </span>
               </p>
-              <p className="flex items-center gap-2">
-                <Mail size={15} className="shrink-0 text-ips-gold" />
-                <a
-                  href={`mailto:${IPS_CONTACT.email}`}
-                  className="hover:text-white transition-colors"
-                >
-                  {IPS_CONTACT.email}
-                </a>
+              <p className="flex items-start gap-2">
+                <MapPin size={15} className="mt-0.5 shrink-0 text-ips-gold" />
+                <span>
+                  {IPS_CONTACT.address}{' '}
+                  <a
+                    href={IPS_CONTACT.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-ips-gold hover:underline ml-1"
+                  >
+                    Map <ExternalLink size={11} />
+                  </a>
+                </span>
               </p>
             </div>
+
             <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={IPS_CONTACT.whatsappUrl}
@@ -73,31 +91,41 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Link Columns */}
+          {/* 3 Link Columns matching Section 12 */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
               <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-ips-gold">
-                Company
+                Quick Links
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
-                  <Link to="/about" className="hover:text-white transition-colors">
-                    About Us
+                  <Link to="/" className="hover:text-white transition-colors">
+                    Home
                   </Link>
                 </li>
                 <li>
-                  <Link to="/#how-it-works" className="hover:text-white transition-colors">
-                    How it works
+                  <Link to="/about" className="hover:text-white transition-colors">
+                    About IPS
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/products" className="hover:text-white transition-colors">
+                    Products
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/solutions" className="hover:text-white transition-colors">
+                    Solutions
                   </Link>
                 </li>
                 <li>
                   <Link to="/#gallery" className="hover:text-white transition-colors">
-                    Gallery &amp; Reels
+                    Projects Gallery
                   </Link>
                 </li>
                 <li>
                   <Link to="/safety" className="hover:text-white transition-colors">
-                    Safety &amp; Standards
+                    Safety
                   </Link>
                 </li>
                 <li>
@@ -107,7 +135,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link to="/contact" className="hover:text-white transition-colors">
-                    Contact
+                    Contact Us
                   </Link>
                 </li>
               </ul>
@@ -119,38 +147,38 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
+                  <Link to="/products#solar-systems" className="hover:text-white transition-colors">
+                    Solar Systems
+                  </Link>
+                </li>
+                <li>
                   <Link to="/products#online-ups" className="hover:text-white transition-colors">
                     Online UPS
                   </Link>
                 </li>
                 <li>
                   <Link to="/products#servo-stabilizer" className="hover:text-white transition-colors">
-                    Servo Stabilizer
+                    Servo Stabilizers
                   </Link>
                 </li>
                 <li>
-                  <Link to="/products#solar-systems" className="hover:text-white transition-colors">
-                    Solar Systems
+                  <Link to="/products#inverters-home-ups" className="hover:text-white transition-colors">
+                    Inverters
                   </Link>
                 </li>
                 <li>
-                  <Link to="/products#isolation-transformer" className="hover:text-white transition-colors">
-                    Isolation Transformer
+                  <Link to="/products#batteries" className="hover:text-white transition-colors">
+                    Batteries
                   </Link>
                 </li>
                 <li>
-                  <Link to="/products#cvt" className="hover:text-white transition-colors">
+                  <Link to="/products#isolation-cvt" className="hover:text-white transition-colors">
+                    Isolation Transformers
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/products#isolation-cvt" className="hover:text-white transition-colors">
                     CVT
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/products#inverter-batteries" className="hover:text-white transition-colors">
-                    Inverter &amp; Batteries
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/solutions" className="hover:text-white transition-colors">
-                    Solutions &amp; AMC
                   </Link>
                 </li>
               </ul>
@@ -158,32 +186,37 @@ export function Footer() {
 
             <div>
               <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-ips-gold">
-                Compliance
+                Services
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
-                  <Link to="/safety" className="hover:text-white transition-colors">
-                    IEC &amp; MNRE Standards
+                  <Link to="/solutions#services" className="hover:text-white transition-colors">
+                    Installation &amp; Commissioning
                   </Link>
                 </li>
                 <li>
-                  <Link to="/safety#ceig" className="hover:text-white transition-colors">
-                    CEIG &amp; DISCOM Approvals
+                  <Link to="/#services" className="hover:text-white transition-colors">
+                    Repairs &amp; Maintenance
                   </Link>
                 </li>
                 <li>
-                  <Link to="/legal" className="hover:text-white transition-colors">
-                    EPC Service SLA
+                  <Link to="/#services" className="hover:text-white transition-colors">
+                    AMC
                   </Link>
                 </li>
                 <li>
-                  <Link to="/legal#warranty" className="hover:text-white transition-colors">
-                    25-Year Output Warranty
+                  <Link to="/#services" className="hover:text-white transition-colors">
+                    Preventive Maintenance
                   </Link>
                 </li>
                 <li>
-                  <Link to="/legal#privacy" className="hover:text-white transition-colors">
-                    Telemetry Data Policy
+                  <Link to="/#services" className="hover:text-white transition-colors">
+                    Extended Warranty
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/#services" className="hover:text-white transition-colors">
+                    Rental Services
                   </Link>
                 </li>
               </ul>
@@ -192,15 +225,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-8 text-xs leading-relaxed text-slate-400 space-y-3">
-          <p>
-            <strong className="text-slate-200">Engineering Notice:</strong> IPS engineers,
-            supplies, and commissions Online UPS systems, Servo Stabilizers, Isolation
-            Transformers, CVT units, Solar PV systems, and Tubular / SMF / LFP battery banks—backed
-            by Preventive Maintenance, AMC, and Emergency Rentals ({IPS_CONTACT.hours}).
+          <p className="italic text-slate-300">
+            *All product names and trademarks belong to their respective owners.*
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-white/10 text-slate-300">
-            <p>© {new Date().getFullYear()} IPS (Integrated Power Systems). All rights reserved.</p>
-            <p className="text-slate-400">Powering Homes &amp; Industries · Hyderabad</p>
+            <p>© {new Date().getFullYear()} Integrated Power Systems (IPS). All rights reserved.</p>
+            <p className="text-slate-400">Powering Homes &amp; Industries</p>
           </div>
         </div>
       </div>

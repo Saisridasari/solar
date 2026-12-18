@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   Activity,
   Cpu,
-  Gauge,
   PlugZap,
   Play,
   Pause,
@@ -15,9 +14,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
-  HERO_CORE_PILLARS,
-  IPS_SOLUTIONS,
-  HERO_METRICS,
+  HERO_TRUST_INDICATORS,
+  INDUSTRY_SOLUTIONS,
   IPS_CONTACT,
 } from '../../data/powerSystemData';
 import { WhatsAppIcon } from '../WhatsAppIcon';
@@ -431,18 +429,18 @@ function Scene1And2({
         <div className="mx-auto w-full max-w-[1280px] z-10 flex-shrink-0 pointer-events-auto grid gap-6 lg:grid-cols-12 lg:gap-10 items-center">
           {/* Left Copy & Metrics */}
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 mb-3 lg:mb-4 px-3 py-1.5 lg:px-4 lg:py-2 rounded-full bg-white border border-slate-200 shadow-sm">
+            <div className="inline-flex items-center gap-2 mb-2.5 lg:mb-3 px-3 py-1.5 lg:px-4 lg:py-2 rounded-full bg-white border border-slate-200 shadow-sm">
               <span className="w-1.5 h-1.5 lg:w-2 lg:h-2 rounded-full bg-[#D4AF37]" />
-              <span className="text-[9px] lg:text-[10px] font-bold tracking-[0.18em] uppercase text-[#005CB9]">
-                India&apos;s first 360° solar &amp; clean power ecosystem
+              <span className="text-[9px] lg:text-[10px] font-bold tracking-[0.16em] uppercase text-[#005CB9]">
+                Powering Homes &amp; Industries with Intelligent Energy Solutions
               </span>
             </div>
 
             <h1
               className="font-extrabold leading-[1.06] mb-2 lg:mb-3 w-full text-slate-900 tracking-tight"
-              style={{ fontSize: 'clamp(1.9rem, min(4.3vw, 7.2vh), 4.25rem)' }}
+              style={{ fontSize: 'clamp(1.75rem, min(3.7vw, 6.2vh), 3.6rem)' }}
             >
-              Your power, now a <br className="hidden sm:block" />
+              Reliable Power. Smarter Energy.{' '}
               <span
                 style={{
                   background: 'linear-gradient(135deg, #F4C430 0%, #D4AF37 45%, #B8860B 100%)',
@@ -452,43 +450,42 @@ function Scene1And2({
                   filter: 'drop-shadow(0 0 25px rgba(212,175,55,0.4))',
                 }}
               >
-                living grid.
+                Complete Protection.
               </span>
             </h1>
 
-            <p className="mb-4 lg:mb-6 max-w-xl text-sm sm:text-base [@media(max-height:800px)]:text-sm leading-relaxed text-slate-600">
-              Clean energy shouldn&apos;t stay disconnected across panels, inverters, and diesel
-              gensets. With <strong className="text-slate-900">IPS</strong>, one{' '}
-              <strong className="text-slate-900">Unified Power Core</strong> generates high-yield
-              solar, stores energy in LFP banks, exports via net metering, and protects critical
-              loads from one intelligent platform.
+            <p className="mb-4 lg:mb-5 max-w-xl text-xs sm:text-sm lg:text-[15px] leading-relaxed text-slate-600">
+              <strong className="text-slate-900">Integrated Power Systems (IPS)</strong> delivers
+              Solar Power Systems, Online UPS, Servo Voltage Stabilizers, Inverters, Batteries,
+              Isolation Transformers and Electrical Power Protection Solutions—from product
+              selection and installation to commissioning, maintenance and after-sales support.
             </p>
 
-            <div className="flex flex-wrap justify-center lg:justify-start gap-3">
-              <Link to="/products" className="ips-btn ips-btn-blue !min-h-[46px] text-sm sm:text-base">
-                Explore Products <ArrowRight size={17} />
+            <div className="flex flex-wrap justify-center lg:justify-start gap-2.5">
+              <Link to="/products" className="ips-btn ips-btn-blue !min-h-[44px] !px-5 text-xs sm:text-sm">
+                Explore Our Products <ArrowRight size={16} />
+              </Link>
+              <Link to="/contact" className="ips-btn ips-btn-ghost !min-h-[44px] !px-5 text-xs sm:text-sm">
+                Get a Free Consultation
               </Link>
               <a
                 href={IPS_CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ips-btn !min-h-[46px] text-sm sm:text-base bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(37,211,102,0.7)] hover:bg-[#1ebe5d]"
+                className="ips-btn !min-h-[44px] !px-5 text-xs sm:text-sm bg-[#25D366] text-white shadow-[0_10px_24px_-10px_rgba(37,211,102,0.7)] hover:bg-[#1ebe5d]"
               >
-                <WhatsAppIcon size={18} />
+                <WhatsAppIcon size={17} />
                 WhatsApp IPS
-              </a>
-              <a href="#gallery" className="ips-btn ips-btn-ghost !min-h-[46px] text-sm sm:text-base">
-                View Gallery
               </a>
             </div>
 
             <ul className="mt-4 lg:mt-5 hidden sm:grid w-full max-w-xl grid-cols-4 gap-2">
-              {HERO_METRICS.map((m) => (
+              {HERO_TRUST_INDICATORS.map((m) => (
                 <li
                   key={m.label}
                   className="rounded-2xl border border-[#D4AF37]/30 bg-white/85 px-2.5 py-2 backdrop-blur"
                 >
-                  <p className="text-sm lg:text-base font-extrabold text-slate-900">{m.value}</p>
+                  <p className="text-xs lg:text-sm font-extrabold text-slate-900">{m.value}</p>
                   <p className="text-[10px] leading-tight text-slate-500">{m.label}</p>
                 </li>
               ))}
@@ -649,6 +646,33 @@ const ARCH_POSITIONS = [
 
 const ARCH_ICONS = [SunMedium, BatteryCharging, Cpu, PlugZap];
 
+const HERO_PILLAR_NODES = [
+  {
+    id: 'solar',
+    title: 'Solar Systems',
+    desc: 'On-Grid, Off-Grid & Hybrid PV for homes & industries.',
+    gradientText: 'linear-gradient(135deg, #1456C8 0%, #0745B4 45%, #021F6D 100%)',
+  },
+  {
+    id: 'ups',
+    title: 'Online UPS',
+    desc: '1kVA to 120kVA+ zero-interruption critical protection.',
+    gradientText: 'linear-gradient(135deg, #FBB316 0%, #F58F04 50%, #D45F0A 100%)',
+  },
+  {
+    id: 'servo',
+    title: 'Servo · Iso · CVT',
+    desc: 'Stabilizers, Isolation Transformers & voltage conditioning.',
+    gradientText: 'linear-gradient(135deg, #D9AE45 0%, #B38728 55%, #8A6410 100%)',
+  },
+  {
+    id: 'inverter',
+    title: 'Inverter & Batteries',
+    desc: 'Pure sine-wave backup with Exide, Amaron, Quanta & Luminous.',
+    gradientText: 'linear-gradient(135deg, #5D1293 0%, #B11F9D 50%, #480478 100%)',
+  },
+];
+
 function Scene4Architectures({ progress }: { progress: MotionValue<number> }) {
   const opacity = useTransform(progress, [0.4, 0.45, 0.6, 0.65], [0, 1, 1, 0], { clamp: true });
   const display = useTransform(progress, (v) => (v >= 0.39 && v <= 0.66 ? 'flex' : 'none'));
@@ -711,7 +735,7 @@ function Scene4Architectures({ progress }: { progress: MotionValue<number> }) {
           </div>
         ))}
 
-        {HERO_CORE_PILLARS.map((pillar, idx) => (
+        {HERO_PILLAR_NODES.map((pillar, idx) => (
           <PillarNode
             key={pillar.id}
             pillar={pillar}
@@ -733,7 +757,7 @@ function PillarNode({
   index,
   progress,
 }: {
-  pillar: (typeof HERO_CORE_PILLARS)[number];
+  pillar: (typeof HERO_PILLAR_NODES)[number];
   posClass: string;
   Icon: typeof SunMedium;
   index: number;
@@ -775,7 +799,7 @@ function PillarNode({
   );
 }
 
-const GATEWAY_ICONS = [SunMedium, BatteryCharging, Gauge, ShieldCheck, Activity];
+const GATEWAY_ICONS = [ShieldCheck, Cpu, SunMedium, BatteryCharging, Activity];
 
 function Scene5Gateways({ progress }: { progress: MotionValue<number> }) {
   const opacity = useTransform(progress, [0.6, 0.65, 0.99, 1], [0, 1, 1, 1], { clamp: true });
@@ -791,14 +815,14 @@ function Scene5Gateways({ progress }: { progress: MotionValue<number> }) {
         style={{ opacity, y: headingY }}
         className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#005CB9] mb-6 sm:mb-10 lg:mb-14 text-center px-4"
       >
-        Five Complete Solutions
+        Solutions for Every Industry
       </motion.h2>
 
       <div className="flex flex-nowrap sm:flex-wrap justify-center gap-1.5 sm:gap-5 lg:gap-7 px-2 max-w-5xl w-full">
-        {IPS_SOLUTIONS.map((sol, idx) => (
+        {INDUSTRY_SOLUTIONS.map((ind, idx) => (
           <GatewayPillar
-            key={sol.id}
-            gw={sol}
+            key={ind.id}
+            gw={ind}
             Icon={GATEWAY_ICONS[idx]}
             index={idx}
             progress={progress}
@@ -815,7 +839,7 @@ function GatewayPillar({
   index,
   progress,
 }: {
-  gw: (typeof IPS_SOLUTIONS)[number];
+  gw: (typeof INDUSTRY_SOLUTIONS)[number];
   Icon: typeof SunMedium;
   index: number;
   progress: MotionValue<number>;

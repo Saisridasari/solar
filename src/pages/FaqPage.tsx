@@ -6,10 +6,10 @@ import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 const CATEGORIES: Array<'All' | FaqItem['category']> = [
   'All',
-  'Online UPS & Inverters',
-  'Batteries & Solar',
-  'Servo, Isolation & CVT',
-  'Service & AMC',
+  'General & Solar',
+  'Online UPS & Stabilizers',
+  'Batteries & Inverters',
+  'Service & Quotes',
 ];
 
 export function FaqPage() {
@@ -23,12 +23,12 @@ export function FaqPage() {
       <div className="frame max-w-4xl">
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">FAQs</p>
         <h1 className="display mt-3 text-[clamp(2.2rem,1.4rem+2.8vw,3.5rem)] text-ips-navy">
-          Product &amp; service questions,{' '}
-          <span className="text-ips-blue">answered clearly.</span>
+          Frequently Asked{' '}
+          <span className="text-ips-blue">Questions</span>
         </h1>
         <p className="mt-4 text-base sm:text-lg text-ips-muted">
-          Quick answers about IPS Online UPS, Servo Stabilizers, Solar Systems, Isolation
-          Transformers, CVT, Inverter &amp; Batteries, and 24/7 AMC support.
+          Quick answers about IPS Solar Systems, Online UPS, Servo Stabilizers, Inverters,
+          Batteries, Isolation Transformers, CVT, and technical services.
         </p>
 
         {/* Category Pills */}
@@ -89,9 +89,10 @@ export function FaqPage() {
 
         <div className="mt-12 rounded-[28px] border border-ips-line bg-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-xl font-extrabold text-ips-navy">Need help selecting the right model?</h3>
+            <h3 className="text-xl font-extrabold text-ips-navy">How can I get a quotation?</h3>
             <p className="mt-1 text-sm text-ips-muted">
-              Ask {IPS_CONTACT.contactPerson} directly on WhatsApp or via our contact desk.
+              Contact {IPS_CONTACT.contactPerson} through phone or WhatsApp and share your product
+              requirement, capacity and application details.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
@@ -105,7 +106,7 @@ export function FaqPage() {
               WhatsApp IPS
             </a>
             <Link to="/contact" className="ips-btn ips-btn-blue text-sm">
-              Contact IPS <ArrowRight size={15} />
+              Get a Free Consultation <ArrowRight size={15} />
             </Link>
           </div>
         </div>

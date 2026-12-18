@@ -39,8 +39,8 @@ export function ContactPage() {
               },
               {
                 icon: Mail,
-                title: 'Email Proposals & AMC',
-                body: IPS_CONTACT.email,
+                title: 'Email Proposals & Support',
+                body: `${IPS_CONTACT.email} · ${IPS_CONTACT.secondaryEmail}`,
               },
               {
                 icon: MapPin,
