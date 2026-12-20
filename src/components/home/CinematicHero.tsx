@@ -233,10 +233,10 @@ function HeroIntroVideo() {
   );
 }
 
-/* Custom crisp SVG illustrations matching the fragmented power nodes in LIMOVI */
+/* Custom crisp SVG illustrations for IPS's 6 core power products */
 function SolarPanelNodeSvg() {
   return (
-    <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <circle cx="48" cy="14" r="7" fill="#F4C430" stroke="#B8860B" strokeWidth="1.5" />
       <path
         d="M48 3v2M48 23v2M37 14h2M57 14h2M40.2 6.2l1.4 1.4M54.4 20.4l1.4 1.4M55.8 6.2l-1.4 1.4M41.6 20.4l-1.4 1.4"
@@ -259,36 +259,51 @@ function SolarPanelNodeSvg() {
   );
 }
 
-function DieselGensetNodeSvg() {
+function OnlineUpsNodeSvg() {
   return (
-    <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="10" y="22" width="44" height="26" rx="5" fill="#EEF5FF" stroke="#13254A" strokeWidth="2" />
-      <rect x="16" y="28" width="16" height="12" rx="2" fill="#FFFFFF" stroke="#51607A" strokeWidth="1.5" />
-      <line x1="20" y1="32" x2="28" y2="32" stroke="#13254A" strokeWidth="1.5" />
-      <line x1="20" y1="36" x2="28" y2="36" stroke="#13254A" strokeWidth="1.5" />
-      <path d="M40 27l-4 7h5l-3 7" stroke="#D80B50" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M18 22v-5h8v5" stroke="#51607A" strokeWidth="2" strokeLinecap="round" />
-      <path d="M22 14c0-3 4-3 4-6" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-      <line x1="14" y1="52" x2="50" y2="52" stroke="#13254A" strokeWidth="2.5" strokeLinecap="round" />
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="16" y="10" width="32" height="44" rx="5" fill="#0B1B3A" stroke="#1E6FE8" strokeWidth="2" />
+      <rect x="21" y="16" width="22" height="12" rx="2.5" fill="#EEF5FF" stroke="#60A5FA" strokeWidth="1.4" />
+      <path d="M24 22c2-3 4-3 6 0s4 3 6 0 3-2 4-1" stroke="#005CB9" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="24" cy="35" r="2.2" fill="#10B981" />
+      <circle cx="32" cy="35" r="2.2" fill="#F2B92B" />
+      <line x1="22" y1="42" x2="42" y2="42" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+      <line x1="22" y1="47" x2="42" y2="47" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
-function GridTowerNodeSvg() {
+function ServoStabilizerNodeSvg() {
   return (
-    <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <path d="M32 8L20 54M32 8l12 46" stroke="#0B1B3A" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M14 20h36M17 32h30M21 44h22" stroke="#1E6FE8" strokeWidth="2" strokeLinecap="round" />
-      <path d="M23 20l18 12M41 20L23 32M21 32l22 12M43 32L21 44" stroke="#60A5FA" strokeWidth="1.4" />
-      <circle cx="14" cy="20" r="2.2" fill="#F2B92B" />
-      <circle cx="50" cy="20" r="2.2" fill="#F2B92B" />
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="11" y="16" width="42" height="34" rx="5" fill="#EEF5FF" stroke="#0B1B3A" strokeWidth="2" />
+      <circle cx="25" cy="31" r="8" fill="#FFFFFF" stroke="#B8860B" strokeWidth="1.8" />
+      <path d="M25 31l4-4" stroke="#D80B50" strokeWidth="2" strokeLinecap="round" />
+      <rect x="37" y="23" width="11" height="8" rx="2" fill="#0B1B3A" />
+      <path d="M40 27h5" stroke="#F2B92B" strokeWidth="1.8" strokeLinecap="round" />
+      <rect x="37" y="35" width="11" height="8" rx="2" fill="#FFFFFF" stroke="#1E6FE8" strokeWidth="1.5" />
+      <path d="M16 54h32" stroke="#0B1B3A" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function InverterNodeSvg() {
+  return (
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="12" y="18" width="40" height="30" rx="5" fill="#FFFFFF" stroke="#0B1B3A" strokeWidth="2" />
+      <rect x="17" y="23" width="18" height="11" rx="2" fill="#0B1B3A" />
+      <path d="M20 29c1.5-3 3.5-3 5 0s3.5 3 5 0" stroke="#F2B92B" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="43" cy="26" r="2.5" fill="#10B981" />
+      <circle cx="43" cy="34" r="2.5" fill="#1E6FE8" />
+      <path d="M18 41h28" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+      <path d="M18 52h28" stroke="#13254A" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }
 
 function BatteryBankNodeSvg() {
   return (
-    <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <rect x="14" y="16" width="36" height="36" rx="6" fill="#FFF7E1" stroke="#B8860B" strokeWidth="2" />
       <rect x="20" y="11" width="7" height="5" rx="1.5" fill="#0B1B3A" />
       <rect x="37" y="11" width="7" height="5" rx="1.5" fill="#0B1B3A" />
@@ -299,14 +314,14 @@ function BatteryBankNodeSvg() {
   );
 }
 
-function EvHvacNodeSvg() {
+function IsolationCvtNodeSvg() {
   return (
-    <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="12" y="14" width="26" height="38" rx="5" fill="#FFFFFF" stroke="#0B1B3A" strokeWidth="2" />
-      <rect x="17" y="20" width="16" height="11" rx="2" fill="#EEF5FF" stroke="#1E6FE8" strokeWidth="1.5" />
-      <path d="M26 22l-3 4h4l-2 4" stroke="#1E6FE8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M38 28h8a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-2" stroke="#B8860B" strokeWidth="2.2" strokeLinecap="round" />
-      <rect x="44" y="18" width="10" height="8" rx="2" fill="#F2B92B" stroke="#8A6410" strokeWidth="1.5" />
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="14" y="16" width="36" height="34" rx="4" fill="#EEF5FF" stroke="#0B1B3A" strokeWidth="2" />
+      <path d="M24 22c3 0 3 5 0 5s3 5 0 5 3 5 0 5" stroke="#B8860B" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="32" y1="21" x2="32" y2="43" stroke="#1E6FE8" strokeWidth="2" strokeDasharray="3 2" />
+      <path d="M40 22c-3 0-3 5 0 5s-3 5 0 5-3 5 0 5" stroke="#0B1B3A" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M12 54h40" stroke="#0B1B3A" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -358,51 +373,59 @@ function Scene1And2({
   const heroScale = useTransform(progress, [0, 0.1], [1, 0.9], { clamp: true });
   const heroDisplay = useTransform(progress, (v) => (v <= 0.11 ? 'flex' : 'none'));
 
-  const fragDisplay = useTransform(progress, (v) => (v >= 0.07 && v <= 0.26 ? 'flex' : 'none'));
-  const fragTextOpacity = useTransform(progress, [0.08, 0.12, 0.16, 0.19], [0, 1, 1, 0], {
+  const fragDisplay = useTransform(progress, (v) => (v >= 0.07 && v <= 0.24 ? 'flex' : 'none'));
+  const fragTextOpacity = useTransform(progress, [0.08, 0.115, 0.185, 0.22], [0, 1, 1, 0], {
     clamp: true,
   });
 
   const nodes: FragmentNode[] = [
     {
-      label: 'Rooftop Solar',
+      label: 'Solar Power Systems',
       renderIcon: () => <SolarPanelNodeSvg />,
-      x: '0px',
-      y: isMobile ? '-190px' : '-27vh',
-      bobY: [0, -10, 0],
+      x: isMobile ? '0px' : '-25vw',
+      y: isMobile ? '-31vh' : '-23vh',
+      bobY: [0, -8, 0],
       duration: 4.2,
     },
     {
-      label: 'Diesel Gensets',
-      renderIcon: () => <DieselGensetNodeSvg />,
-      x: isMobile ? '-125px' : '-28vw',
-      y: isMobile ? '-110px' : '-8vh',
-      bobY: [0, -12, 0],
+      label: 'Online UPS Systems',
+      renderIcon: () => <OnlineUpsNodeSvg />,
+      x: isMobile ? '-27vw' : '25vw',
+      y: isMobile ? '-19vh' : '-23vh',
+      bobY: [0, 8, 0],
+      duration: 4.6,
+    },
+    {
+      label: 'Servo Stabilizers',
+      renderIcon: () => <ServoStabilizerNodeSvg />,
+      x: isMobile ? '27vw' : '-34vw',
+      y: isMobile ? '-19vh' : '1vh',
+      bobY: [0, -9, 0],
       duration: 5.0,
     },
     {
-      label: 'Grid Supply',
-      renderIcon: () => <GridTowerNodeSvg />,
-      x: isMobile ? '125px' : '28vw',
-      y: isMobile ? '-110px' : '-8vh',
-      bobY: [0, 10, 0],
-      duration: 4.0,
+      label: 'Inverters & Home UPS',
+      renderIcon: () => <InverterNodeSvg />,
+      x: isMobile ? '-27vw' : '34vw',
+      y: isMobile ? '19vh' : '1vh',
+      bobY: [0, 9, 0],
+      duration: 4.4,
     },
     {
-      label: 'Battery Banks',
+      label: 'Batteries',
       renderIcon: () => <BatteryBankNodeSvg />,
-      x: isMobile ? '-115px' : '-18vw',
-      y: isMobile ? '160px' : '22vh',
-      bobY: [0, 8, -8, 0],
-      duration: 5.8,
+      x: isMobile ? '27vw' : '-25vw',
+      y: isMobile ? '19vh' : '24vh',
+      bobY: [0, 7, -7, 0],
+      duration: 5.4,
     },
     {
-      label: 'EV & HVAC Loads',
-      renderIcon: () => <EvHvacNodeSvg />,
-      x: isMobile ? '115px' : '18vw',
-      y: isMobile ? '160px' : '22vh',
-      bobY: [0, -8, 6, 0],
-      duration: 4.5,
+      label: 'Isolation Transformers & CVT',
+      renderIcon: () => <IsolationCvtNodeSvg />,
+      x: isMobile ? '0px' : '25vw',
+      y: isMobile ? '31vh' : '24vh',
+      bobY: [0, -7, 6, 0],
+      duration: 4.8,
     },
   ];
 
@@ -533,7 +556,7 @@ function Scene1And2({
             >
               YOU HAVE ENERGY ASSETS.
             </p>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1]">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1]">
               But they&apos;re <br />
               <span
                 style={{
@@ -567,14 +590,11 @@ function FragmentNodeCircle({
   index: number;
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, [0.08, 0.12, 0.2, 0.25], [0, 1, 1, 0], { clamp: true });
-  const xUnit = node.x.replace(/[-0-9.]/g, '') || 'px';
-  const yUnit = node.y.replace(/[-0-9.]/g, '') || 'px';
-  const x = useTransform(progress, [0.17, 0.22], [node.x, `0${xUnit}`], { clamp: true });
-  const y = useTransform(progress, [0.17, 0.22], [node.y, `0${yUnit}`], { clamp: true });
+  const opacity = useTransform(progress, [0.08, 0.115, 0.185, 0.22], [0, 1, 1, 0], { clamp: true });
+  const scale = useTransform(progress, [0.185, 0.22], [1, 0.78], { clamp: true });
 
   return (
-    <motion.div style={{ opacity, x, y }} className="absolute z-10">
+    <motion.div style={{ opacity, scale, x: node.x, y: node.y }} className="absolute z-10">
       <motion.div
         animate={{ y: node.bobY }}
         transition={{
@@ -583,10 +603,10 @@ function FragmentNodeCircle({
           ease: 'easeInOut',
           delay: 0.25 * index,
         }}
-        className="flex flex-col items-center justify-center gap-2 lg:gap-3 origin-center"
+        className="flex flex-col items-center justify-center gap-1.5 lg:gap-2 origin-center"
       >
         <div
-          className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-full p-[3px] lg:p-1"
+          className="w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full p-[3px] lg:p-1"
           style={{
             background:
               'linear-gradient(135deg, #F7DC8A 0%, #DFB44B 30%, #B38728 60%, #F2CF6E 80%, #8A6410 100%)',
@@ -594,10 +614,10 @@ function FragmentNodeCircle({
           }}
         >
           <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
-            <span className="scale-95 sm:scale-110 lg:scale-125">{node.renderIcon()}</span>
+            <span className="scale-75 sm:scale-95 lg:scale-105">{node.renderIcon()}</span>
           </div>
         </div>
-        <span className="text-[10px] sm:text-[11px] lg:text-[13px] font-bold tracking-widest uppercase text-slate-700 bg-white/80 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full backdrop-blur-sm border border-[#DFB44B]">
+        <span className="max-w-[160px] sm:max-w-none sm:whitespace-nowrap text-center text-[9px] sm:text-[11px] lg:text-[12px] font-bold tracking-wider uppercase text-slate-700 bg-white/90 px-2.5 py-1 lg:px-3.5 lg:py-1 rounded-full backdrop-blur-sm border border-[#DFB44B] leading-tight">
           {node.label}
         </span>
       </motion.div>

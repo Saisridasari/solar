@@ -225,12 +225,28 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-8 text-xs leading-relaxed text-slate-400 space-y-3">
+          <p>
+            <strong className="text-slate-200">Service Coverage Across Telangana:</strong>{' '}
+            Hyderabad · Secunderabad · Warangal · Karimnagar · Nizamabad · Khammam · Nalgonda ·
+            Mahabubnagar · Armoor · Kothagudem · Siddipet · Sangareddy · Medchal · Suryapet ·
+            Adilabad · Mancherial &amp; All Telangana Districts.
+          </p>
           <p className="italic text-slate-300">
             *All product names and trademarks belong to their respective owners.*
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-white/10 text-slate-300">
             <p>© {new Date().getFullYear()} Integrated Power Systems (IPS). All rights reserved.</p>
-            <p className="text-slate-400">Powering Homes &amp; Industries</p>
+            <p className="text-slate-300">
+              Copyright by{' '}
+              <a
+                href="https://www.deeptrics.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-extrabold text-ips-gold hover:underline"
+              >
+                Deeptrics
+              </a>
+            </p>
           </div>
         </div>
       </div>
