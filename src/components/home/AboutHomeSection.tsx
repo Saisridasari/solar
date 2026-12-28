@@ -28,9 +28,12 @@ export function AboutHomeSection() {
               commissioning, preventive maintenance, repairs and dependable after-sales support.
             </p>
 
-            <div className="pt-2">
-              <Link to="/about" className="ips-btn ips-btn-blue text-sm">
-                Know More About IPS <ArrowRight size={16} />
+            <div className="pt-2 flex flex-wrap gap-3">
+              <Link to="/solutions" className="ips-btn ips-btn-blue text-sm">
+                Explore Our Solutions <ArrowRight size={16} />
+              </Link>
+              <Link to="/about" className="ips-btn ips-btn-ghost text-sm">
+                Know More About IPS
               </Link>
             </div>
           </div>

@@ -4,18 +4,20 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ips-paper: #fbf8f2;
+  --color-ips-paper: #f5f7fa;
   --color-ips-navy: #0b1b3a;
   --color-ips-ink: #13254a;
   --color-ips-muted: #51607a;
   --color-ips-blue: #1e6fe8;
   --color-ips-blue-deep: #005cb9;
-  --color-ips-gold: #f2b92b;
-  --color-ips-gold-deep: #b97d06;
-  --color-ips-cream: #fff7e1;
-  --color-ips-sky: #eef5ff;
-  --color-ips-sky-2: #d9e8ff;
-  --color-ips-line: #e1e9f5;
+  --color-ips-orange: #f36f21;
+  --color-ips-orange-deep: #c94e08;
+  --color-ips-gold: #ff7f2a;
+  --color-ips-gold-deep: #c94e08;
+  --color-ips-cream: #fff3eb;
+  --color-ips-sky: #eef3f9;
+  --color-ips-sky-2: #dce6f2;
+  --color-ips-line: #e2e8f0;
 }
 
 :root {
@@ -79,13 +81,13 @@ html {
 
 .ips-btn-blue:hover,
 .ips-btn-gold {
-  background: var(--color-ips-gold);
-  color: var(--color-ips-navy);
-  box-shadow: 0 10px 24px -10px #b97d06b3;
+  background: var(--color-ips-orange);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px #f36f21b3;
 }
 
 .ips-btn-gold:hover {
-  background: #ffc93c;
+  background: var(--color-ips-orange-deep);
 }
 
 .ips-btn-ghost {
@@ -126,7 +128,7 @@ html {
 
 .ips-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  background: radial-gradient(circle at 35% 30%, #fff4c2, #f2b92b 55%, #b97d06);
+  background: radial-gradient(circle at 35% 30%, #ffd2b3, #f36f21 55%, #c94e08);
   border: 3px solid #ffffff;
   border-radius: 9999px;
   width: 26px;
@@ -136,7 +138,7 @@ html {
 }
 
 .ips-range::-moz-range-thumb {
-  background: radial-gradient(circle at 35% 30%, #fff4c2, #f2b92b 55%, #b97d06);
+  background: radial-gradient(circle at 35% 30%, #ffd2b3, #f36f21 55%, #c94e08);
   border: 3px solid #ffffff;
   border-radius: 9999px;
   width: 22px;
@@ -206,20 +208,20 @@ html {
 
 .gold-shine-text {
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 20px #c6932a29);
+  filter: drop-shadow(0 4px 20px #f36f2129);
   background: linear-gradient(
     115deg,
-    #7c4d11,
-    #a26e1d 16%,
-    #c6932a 28%,
-    #e7bc4b 38%,
-    #fff6d1 48%,
+    #8c3103,
+    #c94e08 16%,
+    #f36f21 28%,
+    #ff944d 38%,
+    #ffe2cc 48%,
     #fff 50%,
-    #fff6d1 52%,
-    #e7bc4b 62%,
-    #c6932a 72%,
-    #a26e1d 84%,
-    #7c4d11
+    #ffe2cc 52%,
+    #ff944d 62%,
+    #f36f21 72%,
+    #c94e08 84%,
+    #8c3103
   ) 0 0 / 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;

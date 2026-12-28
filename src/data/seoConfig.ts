@@ -46,7 +46,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Integrated Power Systems (IPS) supplies & services Online UPS (1kVA–120kVA), Servo Voltage Stabilizers, On-Grid/Hybrid Solar Systems, Inverters, SMF & Tubular Batteries, Isolation Transformers & CVT across Hyderabad, Warangal, Karimnagar, Nizamabad, Khammam, Nalgonda & all of Telangana.',
     keywords:
       'Integrated Power Systems, IPS Telangana, Online UPS Telangana, Online UPS Hyderabad, Servo Voltage Stabilizer Telangana, Solar Power Systems Telangana, Solar Rooftop Hyderabad, Inverter and Batteries Hyderabad, Exide Batteries Telangana, Amaron Batteries Telangana, Quanta SMF Batteries Hyderabad, Luminous Inverter Telangana, Isolation Transformer Telangana, CVT Hyderabad, UPS AMC Telangana, UPS Rental Hyderabad, Warangal, Karimnagar, Nizamabad, Khammam, Nalgonda',
-    ogImage: `${SITE_URL}/images/hero-ups-room.jpg`,
+    ogImage: `${SITE_URL}/images/install-elnova-industrial-twin-rack.jpg`,
   },
   '/about': {
     path: '/about',
@@ -56,7 +56,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Learn about Integrated Power Systems (IPS) — trusted supplier and service partner for Online UPS, Solar Systems, Servo Voltage Stabilizers, Inverters, Batteries & AMC across Hyderabad and Telangana.',
     keywords:
       'About Integrated Power Systems, IPS Hyderabad, IPS Telangana, UPS Company Hyderabad, Solar & Power Protection Partner Telangana, Technical Power Services Hyderabad',
-    ogImage: `${SITE_URL}/images/engineering-team.jpg`,
+    ogImage: `${SITE_URL}/images/ips-complete-solutions.jpg`,
   },
   '/products': {
     path: '/products',
@@ -67,7 +67,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Browse IPS products across Telangana: Online UPS (Elnova, Microtek, Fuji, Emerson, APC), Servo Stabilizers, Solar Systems, Isolation Transformers, CVT & Exide, Amaron, Quanta, Luminous Inverters & Batteries.',
     keywords:
       'Online UPS Hyderabad Telangana, Elnova Online UPS, Microtek Online UPS, Fuji UPS, Emerson UPS, APC Online UPS, Servo Voltage Stabilizer Telangana, Solar Rooftop Systems Telangana, Isolation Transformer Telangana, CVT Constant Voltage Transformer, Exide Quanta SMF Batteries, Amaron Luminous Tubular Batteries',
-    ogImage: `${SITE_URL}/images/solar-hybrid.jpg`,
+    ogImage: `${SITE_URL}/images/ips-complete-solutions.jpg`,
   },
   '/solutions': {
     path: '/solutions',
@@ -77,17 +77,17 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Tailored power protection, UPS installation, solar commissioning, repairs, preventive maintenance, AMC & rental services for hospitals, industries, offices, institutions & homes across Telangana.',
     keywords:
       'Hospital Online UPS Telangana, Diagnostic CT MRI UPS Isolation Transformer, Industrial Three-Phase Servo Stabilizer Telangana, CNC Voltage Stabilizer Hyderabad, Commercial UPS Solar Telangana, UPS Repair & AMC Hyderabad, UPS Rental Telangana',
-    ogImage: `${SITE_URL}/images/power-conditioning.jpg`,
+    ogImage: `${SITE_URL}/images/install-elnova-exide-powersafe.jpg`,
   },
   '/safety': {
     path: '/safety',
     label: 'Safety',
     title: 'Electrical & Product Safety Standards | IPS Telangana',
     description:
-      'Galvanic isolation, 0ms Online UPS protection, precision servo voltage regulation, SMF & tubular battery safety, and solar SPD surge compliance across Telangana.',
+      'Power protection features, battery bank safety, servo voltage stabilizer cut-off protection, isolation transformers, CVT, and solar SPD safety practices across Telangana.',
     keywords:
-      'Electrical Power Safety Telangana, Isolation Transformer Medical Safety, Online UPS 0ms Transfer, Battery Bank Thermal Safety Hyderabad, Solar SPD DC AC Protection Telangana',
-    ogImage: `${SITE_URL}/images/product-isolation-transformer.jpg`,
+      'Electrical Power Safety Telangana, Isolation Transformer Medical Safety, Online UPS Overload & Bypass Safety, Battery Bank Safety Hyderabad, Solar SPD DC AC Protection Telangana',
+    ogImage: `${SITE_URL}/images/install-elnova-4tier-bank.jpg`,
   },
   '/faq': {
     path: '/faq',
@@ -97,7 +97,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Answers to common questions about IPS Online UPS, Servo Voltage Stabilizers, Solar installations, Inverter & Battery brands, UPS AMC, repairs, and quotations across Telangana.',
     keywords:
       'IPS FAQs, Online UPS Hospital FAQ, Servo Stabilizer FAQ Telangana, Solar Installation FAQ Hyderabad, Exide Quanta SMF Battery FAQ, UPS AMC Quotation Telangana',
-    ogImage: `${SITE_URL}/images/battery-banks.jpg`,
+    ogImage: `${SITE_URL}/images/install-quanta-battery-bank.jpg`,
   },
   '/contact': {
     path: '/contact',
@@ -116,7 +116,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       'IPS service SLA, OEM warranty coverage, preventive maintenance standards, and customer data privacy policy across Telangana.',
     keywords: 'IPS Warranty Policy, UPS AMC SLA Telangana, Integrated Power Systems Legal',
-    ogImage: `${SITE_URL}/images/hero-ups-room.jpg`,
+    ogImage: `${SITE_URL}/images/ips-logo.png`,
   },
 };
 
@@ -132,7 +132,7 @@ function getLocalBusinessBase() {
     url: SITE_URL,
     telephone: '+919533647797',
     email: IPS_CONTACT.email,
-    image: `${SITE_URL}/images/hero-ups-room.jpg`,
+    image: `${SITE_URL}/images/install-elnova-industrial-twin-rack.jpg`,
     logo: `${SITE_URL}/images/ips-logo.png`,
     address: {
       '@type': 'PostalAddress',
@@ -143,7 +143,6 @@ function getLocalBusinessBase() {
       addressCountry: 'IN',
     },
     areaServed: TELANGANA_AREA_SERVED,
-    openingHours: 'Mo-Su 00:00-23:59',
     sameAs: [IPS_CONTACT.googleMapsUrl],
   };
 }

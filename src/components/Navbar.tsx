@@ -36,11 +36,10 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-[999] px-3 pt-3 sm:px-5">
       <div
-        className={`mx-auto flex h-[64px] max-w-[1320px] items-center justify-between gap-3 rounded-full px-4 sm:px-6 transition-all duration-300 ${
-          scrolled
+        className={`mx-auto flex h-[64px] max-w-[1320px] items-center justify-between gap-3 rounded-full px-4 sm:px-6 transition-all duration-300 ${scrolled
             ? 'bg-white/92 backdrop-blur-md border border-ips-line shadow-[0_10px_30px_-18px_rgba(11,27,58,0.35)]'
             : 'bg-white/75 backdrop-blur-sm border border-transparent'
-        }`}
+          }`}
       >
         <Link to="/" aria-label="IPS home" className="shrink-0">
           <BrandLogo variant="light" compact />
@@ -59,11 +58,10 @@ export function Navbar() {
                 key={item.to}
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors xl:px-2.5 xl:text-[14px] ${
-                  active
+                className={`whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors xl:px-2.5 xl:text-[14px] ${active
                     ? 'bg-ips-sky text-ips-blue font-semibold'
                     : 'text-ips-ink hover:bg-ips-sky hover:text-ips-blue'
-                }`}
+                  }`}
               >
                 {item.label}
               </Link>
@@ -122,9 +120,8 @@ export function Navbar() {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`rounded-2xl px-4 py-3 text-sm font-bold transition-colors ${
-                      active ? 'bg-ips-sky text-ips-blue' : 'text-ips-ink hover:bg-ips-paper'
-                    }`}
+                    className={`rounded-2xl px-4 py-3 text-sm font-bold transition-colors ${active ? 'bg-ips-sky text-ips-blue' : 'text-ips-ink hover:bg-ips-paper'
+                      }`}
                   >
                     {item.label}
                   </Link>

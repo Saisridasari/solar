@@ -34,66 +34,66 @@ const VIDEO_REELS: ReelItem[] = [
   {
     id: 'reel-ups-room',
     tag: 'Reel 01 · Online UPS',
-    title: 'Hospital & Diagnostic Online UPS Installations (10kVA – 120kVA)',
-    location: 'Hospitals & Diagnostic Centres, Telangana',
+    title: 'Industrial Elnova Online UPS & Twin Multi-Tier SMF Racks',
+    location: 'Industrial Facility · Telangana',
     capacity: '1kVA – 120kVA+',
     durationSec: 15,
-    image: '/images/hero-ups-room.jpg',
-    livePower: '0 ms Transfer',
-    metricLabel: 'Application',
-    metricValue: 'CT · MRI · ICU · IT',
+    image: '/images/install-elnova-industrial-twin-rack.jpg',
+    livePower: 'Continuous Backup',
+    metricLabel: 'Configuration',
+    metricValue: 'Online UPS + Twin Racks',
     panFrom: { x: -2, y: 1, scale: 1.06 },
     panTo: { x: 2, y: -1, scale: 1.16 },
     caption:
-      'Commissioned Online UPS systems paired with Isolation Transformers and SMF battery banks for zero-interruption medical care.',
+      'High-capacity Elnova Online UPS installed with twin multi-tier SMF battery racks and distribution switchgear.',
   },
   {
-    id: 'reel-solar-hybrid',
-    tag: 'Reel 02 · Solar Systems',
-    title: 'Residential & Commercial Rooftop Solar PV Installations',
-    location: 'Hyderabad & Telangana',
-    capacity: 'On-Grid · Off-Grid · Hybrid',
+    id: 'reel-exide-powersafe',
+    tag: 'Reel 02 · Dual UPS & Exide',
+    title: 'Dual Elnova Online UPS with Exide Powersafe Plus SMF Bank',
+    location: 'Healthcare & Commercial Site · Telangana',
+    capacity: 'Exide Powersafe Plus',
     durationSec: 16,
-    image: '/images/solar-hybrid.jpg',
-    livePower: 'Clean Generation',
-    metricLabel: 'Scope',
-    metricValue: '3kW – Industrial MW',
+    image: '/images/install-elnova-exide-powersafe.jpg',
+    livePower: 'Battery Bank',
+    metricLabel: 'Setup',
+    metricValue: 'Dual UPS + 3-Tier Rack',
     panFrom: { x: -2.5, y: 1.2, scale: 1.08 },
     panTo: { x: 2.5, y: -1.2, scale: 1.18 },
     caption:
-      'Complete rooftop solar solutions helping residential and commercial customers reduce dependence on conventional utility supply.',
+      'Neatly wired dual Elnova Online UPS units paired with a 3-tier Exide Powersafe Plus SMF battery bank.',
   },
   {
-    id: 'reel-conditioning',
-    tag: 'Reel 03 · Servo & Isolation',
-    title: '200kVA Servo Voltage Stabilizer & Isolation Transformer Bay',
-    location: 'Hospitals & CNC Plants',
-    capacity: 'Up to 500 kVA',
+    id: 'reel-quanta-bank',
+    tag: 'Reel 03 · Battery Bank',
+    title: 'Multi-Tier Amaron Quanta SMF Industrial Battery Bank',
+    location: 'Industrial Battery Room · Telangana',
+    capacity: 'Amaron Quanta SMF',
     durationSec: 14,
-    image: '/images/power-conditioning.jpg',
-    livePower: '±1% Voltage Control',
-    metricLabel: 'Protection',
-    metricValue: 'Servo · Isolation · CVT',
+    image: '/images/install-quanta-battery-bank.jpg',
+    livePower: 'SMF Storage',
+    metricLabel: 'Configuration',
+    metricValue: 'Multi-Tier Series Bank',
     panFrom: { x: 2, y: 0, scale: 1.06 },
     panTo: { x: -2, y: -1, scale: 1.16 },
     caption:
-      'Automatic voltage regulation and galvanic electrical isolation engineered to protect CNC machines and diagnostic scanners.',
+      'Heavy-duty Amaron Quanta SMF battery rack engineered with insulated interconnections and steel racking.',
   },
   {
-    id: 'reel-team',
-    tag: 'Reel 04 · Service & AMC',
-    title: 'Installation, Commissioning & Preventive Maintenance',
-    location: '24/7 Field Support',
-    capacity: 'AMC & Rentals',
+    id: 'reel-dual-bay',
+    tag: 'Reel 04 · Critical Backup',
+    title: 'Elnova Online UPS with Dual-Bay 4-Tier Rack & MCB Panel',
+    location: 'Critical Load Room · Telangana',
+    capacity: 'Turnkey Commissioning',
     durationSec: 14,
-    image: '/images/engineering-team.jpg',
-    livePower: 'Preventive Audit',
-    metricLabel: 'Support',
-    metricValue: 'Sales · AMC · Repairs',
+    image: '/images/install-elnova-dual-bay-rack.jpg',
+    livePower: 'Installed Site',
+    metricLabel: 'Scope',
+    metricValue: 'UPS · Racks · Switchgear',
     panFrom: { x: 1.5, y: 1, scale: 1.06 },
     panTo: { x: -2, y: -1, scale: 1.15 },
     caption:
-      'Qualified IPS technicians performing load evaluation, scheduled preventive inspections, and battery health checks.',
+      'Complete IPS installation with Elnova Online UPS, dual-bay 4-tier battery bank, and dedicated MCB distribution.',
   },
 ];
 
@@ -531,16 +531,14 @@ export function GalleryAndVideoSection() {
               </button>
 
               <div
-                className={`relative h-[55vh] sm:h-[66vh] overflow-hidden ${
-                  lightboxItem.preservePoster ? 'bg-white p-4' : 'bg-black'
+                className={`relative h-[58vh] sm:h-[68vh] overflow-hidden ${
+                  lightboxItem.preservePoster ? 'bg-white p-4' : 'bg-[#060E20] p-2'
                 }`}
               >
                 <img
                   src={lightboxItem.image}
                   alt={lightboxItem.title}
-                  className={`h-full w-full ${
-                    lightboxItem.preservePoster ? 'object-contain' : 'object-cover'
-                  }`}
+                  className="h-full w-full object-contain"
                 />
               </div>
 

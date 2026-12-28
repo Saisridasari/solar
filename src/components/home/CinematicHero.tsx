@@ -11,9 +11,14 @@ import {
   Play,
   Pause,
   Zap,
+  Headphones,
+  Settings,
+  Wrench,
+  Handshake,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
+  HERO_SUPPORTING_SECTORS,
   HERO_TRUST_INDICATORS,
   INDUSTRY_SOLUTIONS,
   IPS_CONTACT,
@@ -22,29 +27,29 @@ import { WhatsAppIcon } from '../WhatsAppIcon';
 
 const HERO_VIDEO_CLIPS = [
   {
-    src: '/images/solar-hybrid.jpg',
-    label: '01 · Commercial Solar Hybrid Array',
-    stat: 'Clean Solar PV',
+    src: '/images/install-elnova-industrial-twin-rack.jpg',
+    label: '01 · Industrial Elnova Online UPS & Twin Racks',
+    stat: 'Online UPS',
   },
   {
-    src: '/images/hero-ups-room.jpg',
-    label: '02 · Double-Conversion Online UPS',
-    stat: '0 ms Transfer',
+    src: '/images/install-elnova-exide-powersafe.jpg',
+    label: '02 · Dual Elnova UPS & Exide Powersafe Plus',
+    stat: 'Critical Backup',
   },
   {
-    src: '/images/power-conditioning.jpg',
-    label: '03 · Servo Stabilizer & Isolation',
-    stat: '±1% Regulation',
+    src: '/images/install-quanta-battery-bank.jpg',
+    label: '03 · Multi-Tier Amaron Quanta SMF Battery Bank',
+    stat: 'SMF Storage',
   },
   {
-    src: '/images/battery-banks.jpg',
-    label: '04 · Tubular & SMF Battery Banks',
-    stat: '24/7 Backup',
+    src: '/images/install-elnova-dual-bay-rack.jpg',
+    label: '04 · Elnova Online UPS & Dual-Bay Rack Setup',
+    stat: 'Turnkey Setup',
   },
   {
-    src: '/images/engineering-team.jpg',
-    label: '05 · Field Diagnostics & AMC Care',
-    stat: '24/7 Support',
+    src: '/images/install-elnova-exide-4tier.jpg',
+    label: '05 · Elnova UPS & 4-Tier Exide Battery Bank',
+    stat: 'Battery Backup',
   },
 ];
 
@@ -233,95 +238,125 @@ function HeroIntroVideo() {
   );
 }
 
-/* Custom crisp SVG illustrations for IPS's 6 core power products */
+/* Crisp detailed SVG illustrations for IPS's 6 core power products (matching Scene 2 design) */
 function SolarPanelNodeSvg() {
   return (
-    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="48" cy="14" r="7" fill="#F4C430" stroke="#B8860B" strokeWidth="1.5" />
+    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24" fill="none" aria-hidden="true">
+      <circle cx="84" cy="30" r="14" fill="#FDB813" />
+      <circle cx="84" cy="30" r="10.5" fill="#F7941D" />
       <path
-        d="M48 3v2M48 23v2M37 14h2M57 14h2M40.2 6.2l1.4 1.4M54.4 20.4l1.4 1.4M55.8 6.2l-1.4 1.4M41.6 20.4l-1.4 1.4"
-        stroke="#D4AF37"
-        strokeWidth="1.6"
+        d="M84 9v4M84 47v4M63 30h4M101 30h4M69 15l3 3M96 42l3 3M99 15l-3 3M72 42l-3 3"
+        stroke="#F7941D"
+        strokeWidth="2.5"
         strokeLinecap="round"
       />
-      <polygon
-        points="8,46 18,22 50,22 40,46"
-        fill="#0B1B3A"
-        stroke="#1E6FE8"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <line x1="13" y1="34" x2="45" y2="34" stroke="#60A5FA" strokeWidth="1.2" />
-      <line x1="28.5" y1="22" x2="18.5" y2="46" stroke="#60A5FA" strokeWidth="1.2" />
-      <line x1="39.5" y1="22" x2="29.5" y2="46" stroke="#60A5FA" strokeWidth="1.2" />
-      <path d="M24 46v8M32 46v8M16 54h24" stroke="#51607A" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M46 78v18M64 78v18M34 96h42" stroke="#64748B" strokeWidth="3.5" strokeLinecap="round" />
+      <polygon points="16,74 30,36 88,36 74,74" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="2.5" strokeLinejoin="round" />
+      <polygon points="20,71 32,39 84,39 72,71" fill="#0F3D82" />
+      <line x1="26" y1="55" x2="78" y2="55" stroke="#93C5FD" strokeWidth="1.5" strokeOpacity="0.7" />
+      <line x1="44" y1="39" x2="32" y2="71" stroke="#93C5FD" strokeWidth="1.5" strokeOpacity="0.7" />
+      <line x1="58" y1="39" x2="46" y2="71" stroke="#93C5FD" strokeWidth="1.5" strokeOpacity="0.7" />
+      <line x1="72" y1="39" x2="60" y2="71" stroke="#93C5FD" strokeWidth="1.5" strokeOpacity="0.7" />
     </svg>
   );
 }
 
 function OnlineUpsNodeSvg() {
   return (
-    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="16" y="10" width="32" height="44" rx="5" fill="#0B1B3A" stroke="#1E6FE8" strokeWidth="2" />
-      <rect x="21" y="16" width="22" height="12" rx="2.5" fill="#EEF5FF" stroke="#60A5FA" strokeWidth="1.4" />
-      <path d="M24 22c2-3 4-3 6 0s4 3 6 0 3-2 4-1" stroke="#005CB9" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="24" cy="35" r="2.2" fill="#10B981" />
-      <circle cx="32" cy="35" r="2.2" fill="#F2B92B" />
-      <line x1="22" y1="42" x2="42" y2="42" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
-      <line x1="22" y1="47" x2="42" y2="47" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24" fill="none" aria-hidden="true">
+      <ellipse cx="60" cy="100" rx="26" ry="4" fill="#CBD5E1" fillOpacity="0.65" />
+      <polygon points="74,20 86,26 86,91 74,97" fill="#0F172A" />
+      <rect x="36" y="20" width="38" height="77" rx="3" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+      <rect x="49" y="25" width="12" height="2.5" rx="1" fill="#F36F21" />
+      <rect x="43" y="32" width="24" height="14" rx="2" fill="#334155" stroke="#475569" strokeWidth="1" />
+      <rect x="47" y="36" width="12" height="7" rx="1" fill="#38BDF8" />
+      <circle cx="62.5" cy="38" r="1.2" fill="#22C55E" />
+      <circle cx="62.5" cy="41.5" r="1.2" fill="#F36F21" />
+      {[52, 57, 62, 67, 72, 77, 82].map((y) => (
+        <line key={y} x1="43" y1={y} x2="67" y2={y} stroke="#0F172A" strokeWidth="2.5" strokeDasharray="2 2" />
+      ))}
+      <circle cx="42" cy="98" r="3" fill="#0F172A" />
+      <circle cx="68" cy="98" r="3" fill="#0F172A" />
     </svg>
   );
 }
 
 function ServoStabilizerNodeSvg() {
   return (
-    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="11" y="16" width="42" height="34" rx="5" fill="#EEF5FF" stroke="#0B1B3A" strokeWidth="2" />
-      <circle cx="25" cy="31" r="8" fill="#FFFFFF" stroke="#B8860B" strokeWidth="1.8" />
-      <path d="M25 31l4-4" stroke="#D80B50" strokeWidth="2" strokeLinecap="round" />
-      <rect x="37" y="23" width="11" height="8" rx="2" fill="#0B1B3A" />
-      <path d="M40 27h5" stroke="#F2B92B" strokeWidth="1.8" strokeLinecap="round" />
-      <rect x="37" y="35" width="11" height="8" rx="2" fill="#FFFFFF" stroke="#1E6FE8" strokeWidth="1.5" />
-      <path d="M16 54h32" stroke="#0B1B3A" strokeWidth="2.4" strokeLinecap="round" />
+    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24" fill="none" aria-hidden="true">
+      <ellipse cx="60" cy="100" rx="28" ry="4" fill="#CBD5E1" fillOpacity="0.6" />
+      <circle cx="38" cy="96" r="4" fill="#1E293B" />
+      <circle cx="80" cy="96" r="4" fill="#1E293B" />
+      <polygon points="78,24 90,30 90,88 78,94" fill="#475569" />
+      <rect x="30" y="24" width="48" height="70" rx="3" fill="#CBD5E1" stroke="#64748B" strokeWidth="1.5" />
+      <rect x="40" y="34" width="28" height="16" rx="2" fill="#0B1B3A" stroke="#334155" strokeWidth="1.5" />
+      <rect x="44" y="38" width="12" height="6" rx="1" fill="#38BDF8" />
+      <circle cx="62" cy="40" r="1.5" fill="#EF4444" />
+      <circle cx="62" cy="45" r="1.5" fill="#22C55E" />
+      {[56, 61, 66, 71, 76].map((y) => (
+        <line key={y} x1="38" y1={y} x2="70" y2={y} stroke="#475569" strokeWidth="2" strokeLinecap="round" />
+      ))}
+      <rect x="36" y="83" width="36" height="4" rx="1.5" fill="#005CB9" />
     </svg>
   );
 }
 
 function InverterNodeSvg() {
   return (
-    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="12" y="18" width="40" height="30" rx="5" fill="#FFFFFF" stroke="#0B1B3A" strokeWidth="2" />
-      <rect x="17" y="23" width="18" height="11" rx="2" fill="#0B1B3A" />
-      <path d="M20 29c1.5-3 3.5-3 5 0s3.5 3 5 0" stroke="#F2B92B" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="43" cy="26" r="2.5" fill="#10B981" />
-      <circle cx="43" cy="34" r="2.5" fill="#1E6FE8" />
-      <path d="M18 41h28" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
-      <path d="M18 52h28" stroke="#13254A" strokeWidth="2.4" strokeLinecap="round" />
+    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24" fill="none" aria-hidden="true">
+      <ellipse cx="60" cy="88" rx="38" ry="4" fill="#CBD5E1" fillOpacity="0.6" />
+      <rect x="18" y="42" width="84" height="40" rx="5" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+      <rect x="18" y="42" width="84" height="10" rx="4" fill="#334155" />
+      <rect x="30" y="56" width="38" height="18" rx="3" fill="#0B1B3A" stroke="#475569" strokeWidth="1.2" />
+      <path d="M36 65c2-4 5-4 7 0s5 4 7 0" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="57" cy="61" r="2" fill="#22C55E" />
+      <circle cx="57" cy="68" r="2" fill="#F36F21" />
+      {[58, 63, 68, 73].map((y) => (
+        <line key={y} x1="76" y1={y} x2="94" y2={y} stroke="#475569" strokeWidth="2" strokeLinecap="round" />
+      ))}
     </svg>
   );
 }
 
 function BatteryBankNodeSvg() {
   return (
-    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="14" y="16" width="36" height="36" rx="6" fill="#FFF7E1" stroke="#B8860B" strokeWidth="2" />
-      <rect x="20" y="11" width="7" height="5" rx="1.5" fill="#0B1B3A" />
-      <rect x="37" y="11" width="7" height="5" rx="1.5" fill="#0B1B3A" />
-      <rect x="20" y="23" width="24" height="6" rx="2" fill="#F2B92B" />
-      <rect x="20" y="32" width="24" height="6" rx="2" fill="#1E6FE8" />
-      <rect x="20" y="41" width="24" height="5" rx="2" fill="#10B981" />
+    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24" fill="none" aria-hidden="true">
+      <ellipse cx="60" cy="96" rx="32" ry="4" fill="#CBD5E1" fillOpacity="0.6" />
+      <rect x="34" y="25" width="10" height="7" rx="1.5" fill="#DC2626" />
+      <rect x="76" y="25" width="10" height="7" rx="1.5" fill="#1E293B" />
+      <rect x="24" y="32" width="72" height="12" rx="3" fill="#0B1B3A" />
+      <rect x="26" y="44" width="68" height="48" rx="4" fill="#1D4ED8" stroke="#0B1B3A" strokeWidth="2" />
+      <path d="M36 62h8M40 58v8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M76 62h8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        d="M62 50l-9 17h7l-2 15 11-18h-7l2-14z"
+        fill="#FDB813"
+        stroke="#F36F21"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
 function IsolationCvtNodeSvg() {
   return (
-    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="14" y="16" width="36" height="34" rx="4" fill="#EEF5FF" stroke="#0B1B3A" strokeWidth="2" />
-      <path d="M24 22c3 0 3 5 0 5s3 5 0 5 3 5 0 5" stroke="#B8860B" strokeWidth="2.2" strokeLinecap="round" />
-      <line x1="32" y1="21" x2="32" y2="43" stroke="#1E6FE8" strokeWidth="2" strokeDasharray="3 2" />
-      <path d="M40 22c-3 0-3 5 0 5s-3 5 0 5-3 5 0 5" stroke="#0B1B3A" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M12 54h40" stroke="#0B1B3A" strokeWidth="2.4" strokeLinecap="round" />
+    <svg viewBox="0 0 120 120" className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24" fill="none" aria-hidden="true">
+      <ellipse cx="60" cy="98" rx="34" ry="4" fill="#CBD5E1" fillOpacity="0.65" />
+      {[38, 60, 82].map((cx) => (
+        <g key={cx}>
+          <rect x={cx - 4} y="24" width="8" height="18" rx="2" fill="#7C2D12" />
+          <line x1={cx - 5.5} y1="28" x2={cx + 5.5} y2="28" stroke="#9A3412" strokeWidth="2" strokeLinecap="round" />
+          <line x1={cx - 5.5} y1="33" x2={cx + 5.5} y2="33" stroke="#9A3412" strokeWidth="2" strokeLinecap="round" />
+          <circle cx={cx} cy="22" r="2.5" fill="#475569" />
+        </g>
+      ))}
+      <rect x="26" y="42" width="68" height="8" rx="2" fill="#64748B" />
+      <rect x="30" y="50" width="60" height="40" rx="2" fill="#94A3B8" stroke="#64748B" strokeWidth="1.5" />
+      {[36, 44, 52, 60, 68, 76, 84].map((x) => (
+        <rect key={x} x={x - 1.5} y="53" width="3" height="34" rx="1" fill="#475569" />
+      ))}
+      <rect x="26" y="90" width="68" height="5" rx="1.5" fill="#334155" />
     </svg>
   );
 }
@@ -329,23 +364,35 @@ function IsolationCvtNodeSvg() {
 function PowerCoreOrb({ size }: { size: string }) {
   return (
     <div
-      className="relative rounded-full overflow-hidden flex items-center justify-center border-2 border-[#F2B92B]/80"
+      className="relative rounded-full overflow-hidden flex items-center justify-center border-2 border-[#F36F21]/85"
       style={{
         width: size,
         height: size,
-        backgroundColor: '#0B1B3A',
-        boxShadow: '0 0 60px rgba(212,175,55,0.48), 0 16px 48px rgba(11,27,58,0.35)',
+        background: 'radial-gradient(circle at 35% 30%, #16346B 0%, #0B1B3A 62%, #060E20 100%)',
+        boxShadow: '0 0 60px rgba(243,111,33,0.42), 0 16px 48px rgba(11,27,58,0.45)',
       }}
     >
-      <img
-        src="/images/power-core-sphere.jpg"
-        alt="IPS Unified Power Core"
-        className="h-full w-full object-cover object-center scale-[1.18]"
-      />
+      {/* Crisp Rotating Vector Globe & Orbit Rings (Zero AI Image) */}
+      <svg viewBox="0 0 200 200" className="h-[88%] w-[88%]" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="82" stroke="#38BDF8" strokeOpacity="0.4" strokeWidth="1.5" />
+        <ellipse cx="100" cy="100" rx="38" ry="82" stroke="#60A5FA" strokeOpacity="0.45" strokeWidth="1.5" />
+        <ellipse cx="100" cy="100" rx="64" ry="82" stroke="#60A5FA" strokeOpacity="0.28" strokeWidth="1.2" />
+        <line x1="18" y1="100" x2="182" y2="100" stroke="#F36F21" strokeOpacity="0.55" strokeWidth="1.6" />
+        <ellipse cx="100" cy="64" rx="72" ry="18" stroke="#60A5FA" strokeOpacity="0.35" strokeWidth="1.2" />
+        <ellipse cx="100" cy="136" rx="72" ry="18" stroke="#60A5FA" strokeOpacity="0.35" strokeWidth="1.2" />
+        <circle cx="100" cy="100" r="30" fill="#0B1B3A" stroke="#F36F21" strokeWidth="3" />
+        <path
+          d="M104 78l-16 25h13l-3 19 20-27h-14l4-17z"
+          fill="#F36F21"
+          stroke="#FDBA74"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+      </svg>
       <div
         className="pointer-events-none absolute inset-0 rounded-full"
         style={{
-          boxShadow: 'inset 0 0 28px rgba(242,185,43,0.38)',
+          boxShadow: 'inset 0 0 28px rgba(243,111,33,0.35)',
         }}
       />
     </div>
@@ -353,6 +400,7 @@ function PowerCoreOrb({ size }: { size: string }) {
 }
 
 interface FragmentNode {
+  id: string;
   label: string;
   renderIcon: () => React.ReactNode;
   x: string;
@@ -360,6 +408,13 @@ interface FragmentNode {
   bobY: number[];
   duration: number;
 }
+
+const SCENE2_TRUST_PILLARS = [
+  { icon: ShieldCheck, label: 'Reliable\nPower Protection' },
+  { icon: Settings, label: 'Expert\nInstallation' },
+  { icon: Wrench, label: 'AMC &\nAfter-Sales Service' },
+  { icon: Handshake, label: 'Trusted by\nHospitals, Industries\n& Businesses' },
+];
 
 function Scene1And2({
   progress,
@@ -380,51 +435,57 @@ function Scene1And2({
 
   const nodes: FragmentNode[] = [
     {
+      id: 'solar-systems',
       label: 'Solar Power Systems',
       renderIcon: () => <SolarPanelNodeSvg />,
-      x: isMobile ? '0px' : '-25vw',
-      y: isMobile ? '-31vh' : '-23vh',
-      bobY: [0, -8, 0],
+      x: isMobile ? '0px' : '-32vw',
+      y: isMobile ? '-32vh' : '-22vh',
+      bobY: [0, -7, 0],
       duration: 4.2,
     },
     {
+      id: 'online-ups',
       label: 'Online UPS Systems',
       renderIcon: () => <OnlineUpsNodeSvg />,
-      x: isMobile ? '-27vw' : '25vw',
-      y: isMobile ? '-19vh' : '-23vh',
-      bobY: [0, 8, 0],
+      x: isMobile ? '-28vw' : '32vw',
+      y: isMobile ? '-20vh' : '-22vh',
+      bobY: [0, 7, 0],
       duration: 4.6,
     },
     {
+      id: 'servo-stabilizer',
       label: 'Servo Stabilizers',
       renderIcon: () => <ServoStabilizerNodeSvg />,
-      x: isMobile ? '27vw' : '-34vw',
-      y: isMobile ? '-19vh' : '1vh',
-      bobY: [0, -9, 0],
+      x: isMobile ? '28vw' : '-38vw',
+      y: isMobile ? '-20vh' : '0vh',
+      bobY: [0, -8, 0],
       duration: 5.0,
     },
     {
+      id: 'inverters-home-ups',
       label: 'Inverters & Home UPS',
       renderIcon: () => <InverterNodeSvg />,
-      x: isMobile ? '-27vw' : '34vw',
-      y: isMobile ? '19vh' : '1vh',
-      bobY: [0, 9, 0],
+      x: isMobile ? '-28vw' : '38vw',
+      y: isMobile ? '21vh' : '0vh',
+      bobY: [0, 8, 0],
       duration: 4.4,
     },
     {
+      id: 'batteries',
       label: 'Batteries',
       renderIcon: () => <BatteryBankNodeSvg />,
-      x: isMobile ? '27vw' : '-25vw',
-      y: isMobile ? '19vh' : '24vh',
-      bobY: [0, 7, -7, 0],
+      x: isMobile ? '28vw' : '-32vw',
+      y: isMobile ? '21vh' : '22vh',
+      bobY: [0, 6, -6, 0],
       duration: 5.4,
     },
     {
+      id: 'isolation-cvt',
       label: 'Isolation Transformers & CVT',
       renderIcon: () => <IsolationCvtNodeSvg />,
-      x: isMobile ? '0px' : '25vw',
-      y: isMobile ? '31vh' : '24vh',
-      bobY: [0, -7, 6, 0],
+      x: isMobile ? '0px' : '32vw',
+      y: isMobile ? '33vh' : '22vh',
+      bobY: [0, -6, 6, 0],
       duration: 4.8,
     },
   ];
@@ -477,11 +538,17 @@ function Scene1And2({
               </span>
             </h1>
 
-            <p className="mb-4 lg:mb-5 max-w-xl text-xs sm:text-sm lg:text-[15px] leading-relaxed text-slate-600">
-              <strong className="text-slate-900">Integrated Power Systems (IPS)</strong> delivers
-              Solar Power Systems, Online UPS, Servo Voltage Stabilizers, Inverters, Batteries,
-              Isolation Transformers and Electrical Power Protection Solutions—from product
-              selection and installation to commissioning, maintenance and after-sales support.
+            <p className="mb-3 max-w-xl text-xs sm:text-sm lg:text-[15px] leading-relaxed text-slate-600">
+              <strong className="text-slate-900">Integrated Power Systems (IPS)</strong> provides
+              complete power backup, voltage protection and solar energy solutions for residential,
+              commercial, healthcare and industrial applications. From Online UPS Systems and Servo
+              Voltage Stabilizers to Batteries, Inverters and Solar Rooftop Systems, we offer
+              reliable products backed by professional installation, commissioning, maintenance and
+              after-sales support.
+            </p>
+
+            <p className="mb-4 text-[11px] font-bold text-[#005CB9] leading-snug">
+              {HERO_SUPPORTING_SECTORS.join(' • ')}
             </p>
 
             <div className="flex flex-wrap justify-center lg:justify-start gap-2.5">
@@ -522,58 +589,103 @@ function Scene1And2({
         </div>
       </motion.div>
 
-      {/* Scene 2: Fragmented Power Reality */}
+      {/* Scene 2: Our Integrated Solutions (matching reference 1st image) */}
       <motion.div
         style={{ display: fragDisplay }}
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-[#F4F7FC] via-[#FFFFFF] to-[#F7F9FC] pointer-events-none"
       >
+        {/* Subtle diagonal light facets */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 700"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+        >
+          <polygon points="0,0 400,0 160,700 0,700" fill="#E8EEF7" fillOpacity="0.45" />
+          <polygon points="1040,0 1440,0 1440,700 1240,700" fill="#E8EEF7" fillOpacity="0.45" />
+        </svg>
+
         <div className="relative flex items-center justify-center w-full h-full">
           <motion.div
             style={{ opacity: fragTextOpacity }}
-            className="absolute text-center z-20 pointer-events-none flex flex-col items-center px-4"
+            className="relative z-20 pointer-events-auto flex flex-col items-center text-center px-4 max-w-[320px] sm:max-w-[520px]"
           >
-            <p
-              className="text-[11px] lg:text-xs font-bold tracking-[0.2em] uppercase mb-1"
-              style={{
-                background:
-                  'linear-gradient(135deg, #8A6410 0%, #DFB44B 40%, #B38728 65%, #7A560C 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              YOU HAVE POWER LOADS.
-            </p>
-            <p
-              className="text-[11px] lg:text-xs font-bold tracking-[0.2em] uppercase mb-3 lg:mb-4"
-              style={{
-                background:
-                  'linear-gradient(135deg, #8A6410 0%, #DFB44B 40%, #B38728 65%, #7A560C 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              YOU HAVE ENERGY ASSETS.
-            </p>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1]">
-              But they&apos;re <br />
-              <span
-                style={{
-                  background:
-                    'linear-gradient(135deg, #8A6410 0%, #DFB44B 40%, #B38728 65%, #7A560C 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                fragmented.
+            {/* Eyebrow flanked by orange lines */}
+            <div className="flex items-center justify-center gap-2.5 sm:gap-3 mb-2">
+              <span className="h-[2px] w-6 sm:w-10 rounded-full bg-[#F36F21]" />
+              <p className="text-[10px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-[#0B1B3A]">
+                YOUR POWER NEEDS.
+              </p>
+              <span className="h-[2px] w-6 sm:w-10 rounded-full bg-[#F36F21]" />
+            </div>
+
+            {/* Display Headline */}
+            <h2 className="font-extrabold tracking-tight text-[#0B1B3A] leading-[1.05] text-3xl sm:text-5xl lg:text-[54px]">
+              Our Integrated{' '}
+              <span className="relative block sm:inline-block text-[#F36F21]">
+                Solutions.
+                <svg
+                  viewBox="0 0 280 22"
+                  fill="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-[180px] sm:w-full h-3.5 sm:h-4"
+                >
+                  <path
+                    d="M6 16C76 5 186 4 274 14"
+                    stroke="#F36F21"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
             </h2>
+
+            {/* Subtitle */}
+            <p className="mt-4 sm:mt-5 text-[11px] sm:text-sm lg:text-[15px] leading-relaxed font-medium text-[#334155]">
+              Complete power protection, backup and solar energy solutions for homes, businesses
+              and industries.
+            </p>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <Link
+                to="/solutions"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F36F21] px-4 py-2 sm:px-5 sm:py-2.5 text-[11px] sm:text-xs lg:text-sm font-extrabold text-white shadow-[0_10px_22px_-8px_rgba(243,111,33,0.75)] hover:bg-[#c94e08] transition-all"
+              >
+                Explore Our Solutions <ArrowRight size={14} />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0B1B3A] bg-white px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs lg:text-sm font-extrabold text-[#0B1B3A] hover:bg-[#EEF4FB] transition-all"
+              >
+                <Headphones size={14} />
+                Talk to Our Power Experts
+              </Link>
+            </div>
+
+            {/* 4 Horizontal Trust Pillars */}
+            <div className="mt-5 hidden sm:grid w-full max-w-lg grid-cols-4 gap-1">
+              {SCENE2_TRUST_PILLARS.map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.label}
+                    className={`flex flex-col items-center px-1.5 text-center ${
+                      idx > 0 ? 'border-l border-slate-300/80' : ''
+                    }`}
+                  >
+                    <Icon size={18} strokeWidth={1.9} className="text-[#0B1B3A] mb-1" />
+                    <p className="whitespace-pre-line text-[9.5px] lg:text-[10.5px] font-bold leading-tight text-[#1E293B]">
+                      {pillar.label}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </motion.div>
 
           {nodes.map((node, i) => (
-            <FragmentNodeCircle key={`${node.label}-${isMobile}`} node={node} index={i} progress={progress} />
+            <FragmentNodeCircle key={`${node.id}-${isMobile}`} node={node} index={i} progress={progress} />
           ))}
         </div>
       </motion.div>
@@ -594,7 +706,7 @@ function FragmentNodeCircle({
   const scale = useTransform(progress, [0.185, 0.22], [1, 0.78], { clamp: true });
 
   return (
-    <motion.div style={{ opacity, scale, x: node.x, y: node.y }} className="absolute z-10">
+    <motion.div style={{ opacity, scale, x: node.x, y: node.y }} className="absolute z-10 pointer-events-auto">
       <motion.div
         animate={{ y: node.bobY }}
         transition={{
@@ -603,23 +715,16 @@ function FragmentNodeCircle({
           ease: 'easeInOut',
           delay: 0.25 * index,
         }}
-        className="flex flex-col items-center justify-center gap-1.5 lg:gap-2 origin-center"
+        className="flex flex-col items-center justify-center origin-center"
       >
-        <div
-          className="w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full p-[3px] lg:p-1"
-          style={{
-            background:
-              'linear-gradient(135deg, #F7DC8A 0%, #DFB44B 30%, #B38728 60%, #F2CF6E 80%, #8A6410 100%)',
-            boxShadow: '0 10px 26px -8px rgba(179,135,40,0.55), 0 0 0 1px rgba(138,100,16,0.25)',
-          }}
-        >
-          <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
-            <span className="scale-75 sm:scale-95 lg:scale-105">{node.renderIcon()}</span>
+        <Link to={`/products#${node.id}`} className="group flex flex-col items-center">
+          <div className="w-14 h-14 sm:w-22 sm:h-22 lg:w-28 lg:h-28 rounded-full border-[3px] border-[#F36F21] bg-white shadow-[0_12px_28px_-10px_rgba(11,27,58,0.25)] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            {node.renderIcon()}
           </div>
-        </div>
-        <span className="max-w-[160px] sm:max-w-none sm:whitespace-nowrap text-center text-[9px] sm:text-[11px] lg:text-[12px] font-bold tracking-wider uppercase text-slate-700 bg-white/90 px-2.5 py-1 lg:px-3.5 lg:py-1 rounded-full backdrop-blur-sm border border-[#DFB44B] leading-tight">
-          {node.label}
-        </span>
+          <span className="-mt-2.5 relative z-10 max-w-[155px] sm:max-w-none sm:whitespace-nowrap text-center text-[8.5px] sm:text-[10px] lg:text-[11px] font-extrabold tracking-wide uppercase text-[#0B1B3A] bg-white px-2.5 py-0.5 lg:px-3.5 lg:py-1 rounded-full border-[1.5px] border-[#F36F21]/85 shadow-sm leading-tight transition-colors group-hover:bg-[#F36F21] group-hover:text-white">
+            {node.label}
+          </span>
+        </Link>
       </motion.div>
     </motion.div>
   );

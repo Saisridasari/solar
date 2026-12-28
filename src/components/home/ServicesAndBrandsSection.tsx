@@ -1,103 +1,100 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Wrench, ShieldCheck } from 'lucide-react';
-import { BRAND_CATEGORIES, IPS_SERVICES_LIST } from '../../data/powerSystemData';
+import {
+  ArrowRight,
+  Zap,
+  SunMedium,
+  SlidersHorizontal,
+  ShieldCheck,
+  RefreshCw,
+  BatteryCharging,
+  ClipboardCheck,
+  FileCheck2,
+} from 'lucide-react';
+import { BrandLogosStrip } from '../BrandLogosStrip';
+
+const HOME_SERVICES_HIGHLIGHTS = [
+  { icon: Zap, label: 'UPS Installation &\nCommissioning' },
+  { icon: SunMedium, label: 'Solar System\nInstallation' },
+  { icon: SlidersHorizontal, label: 'Servo Stabilizer\nInstallation' },
+  { icon: ShieldCheck, label: 'UPS Repairs &\nTroubleshooting' },
+  { icon: RefreshCw, label: 'Inverter Repairs &\nServicing' },
+  { icon: BatteryCharging, label: 'Battery\nReplacement' },
+  { icon: ClipboardCheck, label: 'Preventive\nMaintenance' },
+  { icon: FileCheck2, label: 'Comprehensive\nAMC' },
+];
 
 export function ServicesAndBrandsSection() {
   return (
-    <section id="services" className="scroll-mt-24 bg-white py-20 lg:py-28">
-      <div className="frame space-y-20">
-        {/* 6. OUR SERVICES */}
-        <div>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">
-                Our Services
-              </p>
-              <h2 className="display mt-3 text-[clamp(2rem,1.2rem+2.4vw,3.1rem)] text-ips-navy">
-                Beyond Products –{' '}
-                <span className="text-ips-blue">Complete Technical Support</span>
+    <section id="services" className="scroll-mt-24 bg-[#F5F7FA] py-14 lg:py-18">
+      <div className="frame space-y-14">
+        {/* Our Technical Expertise */}
+        <div className="rounded-[28px] border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-xs">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            {/* Left Heading + CTA */}
+            <div className="lg:col-span-3 space-y-3">
+              <h2 className="text-2xl sm:text-[26px] font-extrabold text-[#0B1B3A] leading-tight">
+                Our Technical Expertise
               </h2>
-              <p className="mt-3 text-base sm:text-lg text-ips-muted">
-                IPS provides technical services to help customers maintain the performance and
-                reliability of their power equipment.
+              <p className="text-xs sm:text-sm leading-relaxed text-[#51607A]">
+                Installation, Maintenance &amp; After-Sales Support for long-term reliability.
               </p>
-            </div>
-            <Link to="/contact" className="ips-btn ips-btn-blue shrink-0 text-sm">
-              Enquire About Our Services <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {IPS_SERVICES_LIST.map((srv, idx) => (
-              <div
-                key={srv}
-                className="ips-card p-5 flex items-center gap-3.5 bg-ips-paper/60"
+              <Link
+                to="/solutions#services"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F36F21] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-sm hover:bg-[#c94e08] transition-colors"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ips-navy text-xs font-extrabold text-ips-gold">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <p className="text-sm font-extrabold text-ips-navy">{srv}</p>
-              </div>
-            ))}
-          </div>
+                Our Services <ArrowRight size={14} />
+              </Link>
+            </div>
 
-          <div className="mt-6 rounded-2xl border border-ips-line bg-ips-sky/60 p-5 flex items-start gap-3.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ips-blue text-white">
-              <Wrench size={17} />
-            </span>
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-ips-blue">
-                Maintenance Commitment
-              </p>
-              <p className="mt-1 text-sm text-ips-ink">
-                Regular preventive maintenance, including scheduled inspections, helps identify
-                potential issues and maintain equipment reliability.
-              </p>
+            {/* Center 2x4 Service Grid */}
+            <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {HOME_SERVICES_HIGHLIGHTS.map((srv) => {
+                const Icon = srv.icon;
+                return (
+                  <div
+                    key={srv.label}
+                    className="rounded-2xl border border-slate-200 bg-[#F6F9FD] p-3.5 flex items-center gap-2.5"
+                  >
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white border border-slate-200 text-[#005CB9]">
+                      <Icon size={15} />
+                    </span>
+                    <span className="whitespace-pre-line text-[11px] font-bold text-[#0B1B3A] leading-tight">
+                      {srv.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right Real IPS Installation Photo */}
+            <div className="lg:col-span-3">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#0B1B3A] h-48 lg:h-44 shadow-sm">
+                <img
+                  src="/images/install-elnova-exide-powersafe.jpg"
+                  alt="Dual Elnova Online UPS and Exide Powersafe Plus battery installation"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* 8. BRANDS WE WORK WITH */}
-        <div className="pt-14 border-t border-ips-line">
-          <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">
-              Brands We Work With
-            </p>
-            <h2 className="display mt-3 text-[clamp(1.9rem,1.2rem+2.2vw,3rem)] text-ips-navy">
-              Trusted Brands.{' '}
-              <span className="text-ips-blue">Reliable Power Solutions.</span>
+        {/* Our Brands */}
+        <div className="space-y-6">
+          <div className="flex items-center justify-center gap-4">
+            <span className="hidden sm:block h-[2px] flex-1 max-w-[200px] rounded-full bg-[#F36F21]/75" />
+            <h2 className="text-center text-2xl sm:text-3xl font-extrabold text-[#0B1B3A]">
+              Our Brands
             </h2>
-            <p className="mt-3 text-base text-ips-muted">
-              We supply and work with established brands across power backup, batteries, solar and
-              electrical equipment categories.
-            </p>
+            <span className="hidden sm:block h-[2px] flex-1 max-w-[200px] rounded-full bg-[#F36F21]/75" />
           </div>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            {BRAND_CATEGORIES.map((group) => (
-              <div key={group.category} className="ips-card p-6 sm:p-7 bg-ips-paper/45">
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck size={18} className="text-ips-blue" />
-                  <h3 className="text-lg font-extrabold text-ips-navy">{group.category}</h3>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.brands.map((brand) => (
-                    <span
-                      key={brand}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-ips-line bg-white px-3.5 py-1.5 text-xs font-extrabold text-ips-navy shadow-2xs"
-                    >
-                      <CheckCircle2 size={13} className="text-emerald-600" />
-                      {brand}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-4 text-xs leading-relaxed text-ips-muted">{group.note}</p>
-              </div>
-            ))}
-          </div>
+          <BrandLogosStrip showSub />
 
-          <p className="mt-4 text-xs font-semibold text-ips-muted">
-            Note: Brand availability depends on product category and current supply arrangements.
+          <p className="text-center text-xs text-[#51607A]">
+            Brand availability depends on product category, model and customer requirements.
           </p>
         </div>
       </div>
