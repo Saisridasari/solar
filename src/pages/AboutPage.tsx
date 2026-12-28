@@ -288,7 +288,7 @@ export function AboutPage() {
         </section>
 
         {/* 7. Our Technical Expertise */}
-        <section className="ips-card p-7 sm:p-10 bg-white">
+        <section className="ips-card p-5 sm:p-10 bg-white">
           <div className="max-w-3xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ips-blue">
               Our Technical Expertise
@@ -303,16 +303,18 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 sm:mt-7 grid gap-2.5 sm:gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {IPS_SERVICES_LIST.map((srv, idx) => (
               <div
                 key={srv}
-                className="rounded-2xl border border-ips-line bg-ips-paper/60 px-4 py-3.5 flex items-center gap-3"
+                className="rounded-2xl border border-ips-line bg-ips-paper/60 px-3.5 py-3 sm:px-4 sm:py-3.5 flex items-center gap-3 min-w-0"
               >
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-ips-navy text-xs font-extrabold text-ips-gold">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="text-sm font-bold text-ips-navy">{srv}</span>
+                <span className="min-w-0 text-xs sm:text-sm font-bold text-ips-navy break-words">
+                  {srv}
+                </span>
               </div>
             ))}
           </div>
