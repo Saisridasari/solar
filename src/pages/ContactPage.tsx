@@ -44,9 +44,14 @@ export function ContactPage() {
               },
               {
                 icon: MapPin,
-                title: 'Office Address',
+                title: 'Hyderabad Office',
                 body: IPS_CONTACT.address,
                 link: IPS_CONTACT.googleMapsUrl,
+              },
+              {
+                icon: MapPin,
+                title: 'Mancherial Office',
+                body: IPS_CONTACT.mancherialAddress,
               },
               {
                 icon: Clock,
@@ -78,12 +83,20 @@ export function ContactPage() {
               );
             })}
 
-            {/* Official IPS Visiting Card */}
-            <div className="ips-card overflow-hidden p-3 bg-white">
+            {/* Official IPS Visiting Card (Front & Back) */}
+            <div className="ips-card overflow-hidden p-3 bg-white space-y-3">
+              <p className="px-1 text-xs font-extrabold uppercase tracking-wider text-ips-blue">
+                Official IPS Visiting Card
+              </p>
               <img
                 src={IPS_CONTACT.visitingCardImage}
-                alt="IPS Official Visiting Card"
-                className="w-full rounded-2xl object-contain"
+                alt="IPS Official Visiting Card — Products and Brands"
+                className="w-full rounded-2xl border border-ips-line object-contain"
+              />
+              <img
+                src={IPS_CONTACT.visitingCardBackImage}
+                alt="IPS Official Visiting Card — Contact Details and Mancherial Address"
+                className="w-full rounded-2xl border border-ips-line object-contain"
               />
             </div>
           </div>

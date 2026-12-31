@@ -65,7 +65,7 @@ export function Footer() {
               <p className="flex items-start gap-2">
                 <MapPin size={15} className="mt-0.5 shrink-0 text-ips-gold" />
                 <span>
-                  {IPS_CONTACT.address}{' '}
+                  <strong className="text-slate-100">Hyderabad:</strong> {IPS_CONTACT.address}{' '}
                   <a
                     href={IPS_CONTACT.googleMapsUrl}
                     target="_blank"
@@ -74,6 +74,13 @@ export function Footer() {
                   >
                     Map <ExternalLink size={11} />
                   </a>
+                </span>
+              </p>
+              <p className="flex items-start gap-2">
+                <MapPin size={15} className="mt-0.5 shrink-0 text-ips-gold" />
+                <span>
+                  <strong className="text-slate-100">Mancherial:</strong>{' '}
+                  {IPS_CONTACT.mancherialAddress}
                 </span>
               </p>
             </div>

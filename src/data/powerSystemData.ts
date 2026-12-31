@@ -13,9 +13,12 @@ export const IPS_CONTACT = {
   whatsappUrl:
     'https://wa.me/919533647797?text=Hi%20IPS%20Team%2C%20I%20would%20like%20a%20free%20consultation%20for%20power%20%26%20solar%20solutions.',
   address: 'P No: 889, Asbestos Colony, Jagathgiri Gutta, Hyderabad 500 037',
+  mancherialAddress:
+    'Opp: Fire Station, D.No: 5-461 to 5-462, near Bpl X Road, Mancherial, Telangana 504208',
   googleMapsUrl: 'https://maps.app.goo.gl/qWAriTjsGQmfHnoV8',
   hours: 'Call or WhatsApp for Product & Technical Support',
   visitingCardImage: '/images/ips-visiting-card.jpg',
+  visitingCardBackImage: '/images/ips-visiting-card-back.jpg',
 };
 
 export interface BrandGroup {

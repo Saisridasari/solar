@@ -106,7 +106,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description:
       'Contact Integrated Power Systems (IPS) at +91 95336 47797 or sales@upsbatterymart.com for Online UPS, Solar Systems, Servo Stabilizer & Battery quotes across Hyderabad and Telangana.',
     keywords:
-      'Contact Integrated Power Systems, IPS Hyderabad Phone Number, IPS Jagathgiri Gutta Address, UPS Quotation Telangana, Solar Consultation Hyderabad, IPS WhatsApp Support',
+      'Contact Integrated Power Systems, IPS Hyderabad Phone Number, IPS Jagathgiri Gutta Address, IPS Mancherial Address, Bpl X Road Mancherial UPS, UPS Quotation Telangana, Solar Consultation Hyderabad, IPS WhatsApp Support',
     ogImage: `${SITE_URL}/images/ips-visiting-card.jpg`,
   },
   '/legal': {
@@ -134,14 +134,24 @@ function getLocalBusinessBase() {
     email: IPS_CONTACT.email,
     image: `${SITE_URL}/images/install-elnova-industrial-twin-rack.jpg`,
     logo: `${SITE_URL}/images/ips-logo.png`,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'P No: 889, Asbestos Colony, Jagathgiri Gutta',
-      addressLocality: 'Hyderabad',
-      addressRegion: 'Telangana',
-      postalCode: '500037',
-      addressCountry: 'IN',
-    },
+    address: [
+      {
+        '@type': 'PostalAddress',
+        streetAddress: 'P No: 889, Asbestos Colony, Jagathgiri Gutta',
+        addressLocality: 'Hyderabad',
+        addressRegion: 'Telangana',
+        postalCode: '500037',
+        addressCountry: 'IN',
+      },
+      {
+        '@type': 'PostalAddress',
+        streetAddress: 'Opp: Fire Station, D.No: 5-461 to 5-462, near Bpl X Road',
+        addressLocality: 'Mancherial',
+        addressRegion: 'Telangana',
+        postalCode: '504208',
+        addressCountry: 'IN',
+      },
+    ],
     areaServed: TELANGANA_AREA_SERVED,
     sameAs: [IPS_CONTACT.googleMapsUrl],
   };
