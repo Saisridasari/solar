@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Phone, Navigation } from 'lucide-react';
+import { ArrowUp, Phone, Navigation, MapPin, ExternalLink } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { IPS_CONTACT } from '../data/powerSystemData';
 
 export function FloatingQuickBar() {
   const [showTop, setShowTop] = useState(false);
+  const [showMapMenu, setShowMapMenu] = useState(false);
+  const mapMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
@@ -13,6 +15,17 @@ export function FloatingQuickBar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!showMapMenu) return;
+    const onOutside = (e: MouseEvent) => {
+      if (mapMenuRef.current && !mapMenuRef.current.contains(e.target as Node)) {
+        setShowMapMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, [showMapMenu]);
 
   return (
     <div
@@ -66,20 +79,66 @@ export function FloatingQuickBar() {
         </span>
       </a>
 
-      {/* 3. Direction Icon */}
-      <a
-        href={IPS_CONTACT.googleMapsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Get directions to IPS office on Google Maps"
-        title="Get Directions"
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-ips-gold text-ips-navy shadow-[0_12px_28px_-6px_rgba(185,125,6,0.65)] hover:scale-108 hover:bg-[#ffc93c] transition-all"
-      >
-        <Navigation size={20} />
-        <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-full bg-ips-navy px-3 py-1 text-xs font-extrabold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
-          Directions
-        </span>
-      </a>
+      {/* 3. Direction Icon (Hyderabad & Mancherial Maps) */}
+      <div className="relative" ref={mapMenuRef}>
+        <AnimatePresence>
+          {showMapMenu && (
+            <motion.div
+              initial={{ opacity: 0, x: 10, scale: 0.95 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 10, scale: 0.95 }}
+              transition={{ duration: 0.16 }}
+              className="absolute bottom-0 right-14 w-56 rounded-2xl border border-ips-line bg-white p-2 shadow-xl"
+            >
+              <p className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-ips-muted">
+                Open Google Maps
+              </p>
+              <a
+                href={IPS_CONTACT.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowMapMenu(false)}
+                className="flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-ips-navy hover:bg-ips-sky hover:text-ips-blue transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <MapPin size={14} className="text-ips-blue" />
+                  Hyderabad Office
+                </span>
+                <ExternalLink size={12} />
+              </a>
+              <a
+                href={IPS_CONTACT.mancherialGoogleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowMapMenu(false)}
+                className="flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-ips-navy hover:bg-ips-sky hover:text-ips-blue transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <MapPin size={14} className="text-ips-blue" />
+                  Mancherial Office
+                </span>
+                <ExternalLink size={12} />
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => setShowMapMenu((v) => !v)}
+          aria-expanded={showMapMenu}
+          aria-label="Get directions to Hyderabad or Mancherial IPS office on Google Maps"
+          title="Get Directions (Hyderabad & Mancherial)"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-ips-gold text-ips-navy shadow-[0_12px_28px_-6px_rgba(185,125,6,0.65)] hover:scale-108 hover:bg-[#ffc93c] transition-all"
+        >
+          <Navigation size={20} />
+          {!showMapMenu && (
+            <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-full bg-ips-navy px-3 py-1 text-xs font-extrabold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+              Directions
+            </span>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

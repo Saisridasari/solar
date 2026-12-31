@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Globe, ExternalLink } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
 import { IPS_CONTACT } from '../data/powerSystemData';
 
 export function Footer() {
@@ -80,12 +81,20 @@ export function Footer() {
                 <MapPin size={15} className="mt-0.5 shrink-0 text-ips-gold" />
                 <span>
                   <strong className="text-slate-100">Mancherial:</strong>{' '}
-                  {IPS_CONTACT.mancherialAddress}
+                  {IPS_CONTACT.mancherialAddress}{' '}
+                  <a
+                    href={IPS_CONTACT.mancherialGoogleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-ips-gold hover:underline ml-1"
+                  >
+                    Map <ExternalLink size={11} />
+                  </a>
                 </span>
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={IPS_CONTACT.whatsappUrl}
                 target="_blank"
@@ -94,6 +103,26 @@ export function Footer() {
               >
                 <WhatsAppIcon size={17} />
                 WhatsApp {IPS_CONTACT.phoneDisplay}
+              </a>
+              <a
+                href={IPS_CONTACT.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow IPS on Instagram"
+                title="Instagram"
+                className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white border border-white/15 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent transition-all"
+              >
+                <InstagramIcon size={19} />
+              </a>
+              <a
+                href={IPS_CONTACT.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow IPS on Facebook"
+                title="Facebook"
+                className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white border border-white/15 hover:bg-[#1877F2] hover:border-transparent transition-all"
+              >
+                <FacebookIcon size={19} />
               </a>
             </div>
           </div>

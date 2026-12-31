@@ -16,6 +16,15 @@ export const IPS_CONTACT = {
   mancherialAddress:
     'Opp: Fire Station, D.No: 5-461 to 5-462, near Bpl X Road, Mancherial, Telangana 504208',
   googleMapsUrl: 'https://maps.app.goo.gl/qWAriTjsGQmfHnoV8',
+  googleMapsEmbedUrl:
+    'https://maps.google.com/maps?q=Integrated+Power+Systems,+P+No:+889,+Asbestos+Colony,+Jagathgiri+Gutta,+Hyderabad+500037&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  mancherialGoogleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Integrated+Power+Systems+Opp+Fire+Station+D.No+5-461+to+5-462+near+Bpl+X+Road+Mancherial+Telangana+504208',
+  mancherialGoogleMapsEmbedUrl:
+    'https://maps.google.com/maps?q=Integrated+Power+Systems,+Opp+Fire+Station,+near+Bpl+X+Road,+Mancherial,+Telangana+504208&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  instagramUrl:
+    'https://www.instagram.com/integratedpowersystems.ips?cnvx=MWpucXgwMnFkZGVweQ==',
+  facebookUrl: 'https://www.facebook.com/share/1M8mp4wFc4/',
   hours: 'Call or WhatsApp for Product & Technical Support',
   visitingCardImage: '/images/ips-visiting-card-front.jpg',
   visitingCardBackImage: '/images/ips-visiting-card-back.jpg',

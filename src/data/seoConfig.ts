@@ -153,7 +153,12 @@ function getLocalBusinessBase() {
       },
     ],
     areaServed: TELANGANA_AREA_SERVED,
-    sameAs: [IPS_CONTACT.googleMapsUrl],
+    sameAs: [
+      IPS_CONTACT.googleMapsUrl,
+      IPS_CONTACT.mancherialGoogleMapsUrl,
+      IPS_CONTACT.instagramUrl,
+      IPS_CONTACT.facebookUrl,
+    ],
   };
 }
 
