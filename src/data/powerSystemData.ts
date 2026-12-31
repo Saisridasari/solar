@@ -17,7 +17,7 @@ export const IPS_CONTACT = {
     'Opp: Fire Station, D.No: 5-461 to 5-462, near Bpl X Road, Mancherial, Telangana 504208',
   googleMapsUrl: 'https://maps.app.goo.gl/qWAriTjsGQmfHnoV8',
   hours: 'Call or WhatsApp for Product & Technical Support',
-  visitingCardImage: '/images/ips-visiting-card.jpg',
+  visitingCardImage: '/images/ips-visiting-card-front.jpg',
   visitingCardBackImage: '/images/ips-visiting-card-back.jpg',
 };
 

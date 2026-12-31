@@ -107,7 +107,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Contact Integrated Power Systems (IPS) at +91 95336 47797 or sales@upsbatterymart.com for Online UPS, Solar Systems, Servo Stabilizer & Battery quotes across Hyderabad and Telangana.',
     keywords:
       'Contact Integrated Power Systems, IPS Hyderabad Phone Number, IPS Jagathgiri Gutta Address, IPS Mancherial Address, Bpl X Road Mancherial UPS, UPS Quotation Telangana, Solar Consultation Hyderabad, IPS WhatsApp Support',
-    ogImage: `${SITE_URL}/images/ips-visiting-card.jpg`,
+    ogImage: `${SITE_URL}/images/ips-visiting-card-front.jpg`,
   },
   '/legal': {
     path: '/legal',
